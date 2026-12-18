@@ -10,6 +10,8 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.bnbiswas.fieldsalesapp.domain.model.UserRole
+import com.bnbiswas.fieldsalesapp.feature.auth.LoginScreen
 import com.bnbiswas.fieldsalesapp.feature.splash.SplashDestination
 import com.bnbiswas.fieldsalesapp.feature.splash.SplashScreen
 
@@ -36,7 +38,17 @@ fun FieldSalesNavGraph(
             )
         }
         composable(Routes.LOGIN) {
-            PlaceholderScreen("Login Screen (Phase 3)")
+            LoginScreen(
+                onLoginSuccess = { role ->
+                    val target = when (role) {
+                        UserRole.REP -> Routes.REP_HOME
+                        UserRole.MANAGER -> Routes.MANAGER_HOME
+                    }
+                    navController.navigate(target) {
+                        popUpTo(Routes.LOGIN) { inclusive = true }
+                    }
+                }
+            )
         }
         composable(Routes.REP_HOME) {
             PlaceholderScreen("Rep Home (Phase 4)")

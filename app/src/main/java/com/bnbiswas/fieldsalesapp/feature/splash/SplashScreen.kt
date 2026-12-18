@@ -22,6 +22,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
+import com.bnbiswas.fieldsalesapp.domain.model.UserRole
+import com.bnbiswas.fieldsalesapp.feature.auth.AuthRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay
 import javax.inject.Inject
@@ -33,11 +35,16 @@ sealed interface SplashDestination {
 }
 
 @HiltViewModel
-class SplashViewModel @Inject constructor() : ViewModel() {
+class SplashViewModel @Inject constructor(
+    private val authRepository: AuthRepository
+) : ViewModel() {
     suspend fun resolveStartDestination(): SplashDestination {
-        delay(800L)
-        // Will be wired to AuthRepository in Phase 3
-        return SplashDestination.Login
+        delay(600L)
+        val cached = authRepository.getCachedSession() ?: return SplashDestination.Login
+        return when (cached.role) {
+            UserRole.REP -> SplashDestination.RepHome
+            UserRole.MANAGER -> SplashDestination.ManagerHome
+        }
     }
 }
 
@@ -47,8 +54,7 @@ fun SplashScreen(
     viewModel: SplashViewModel = hiltViewModel()
 ) {
     LaunchedEffect(Unit) {
-        val destination = viewModel.resolveStartDestination()
-        onNavigate(destination)
+        onNavigate(viewModel.resolveStartDestination())
     }
 
     Column(
