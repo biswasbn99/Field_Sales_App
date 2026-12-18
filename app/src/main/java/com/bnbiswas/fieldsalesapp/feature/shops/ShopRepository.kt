@@ -23,6 +23,8 @@ enum class ShopVisitStatus {
 data class ShopListItem(
     val shop: ShopEntity,
     val status: ShopVisitStatus,
+    val isVisited: Boolean,
+    val lastVisitedAt: Long?,
     val distanceMeters: Double?
 )
 
@@ -57,10 +59,18 @@ class ShopRepository @Inject constructor(
                     shopCheckIns.isNotEmpty() -> ShopVisitStatus.VISITED
                     else -> ShopVisitStatus.NOT_VISITED
                 }
+                val lastVisitedAt = shopCheckIns.maxOfOrNull { it.clientTime }
+                val isVisited = shopCheckIns.isNotEmpty() || shop.id in orderShopIds
                 val dist = latLng?.let { (lat, lng) ->
                     DistanceCalculator.distanceMeters(lat, lng, shop.lat, shop.lng)
                 }
-                ShopListItem(shop = shop, status = status, distanceMeters = dist)
+                ShopListItem(
+                    shop = shop,
+                    status = status,
+                    isVisited = isVisited,
+                    lastVisitedAt = lastVisitedAt,
+                    distanceMeters = dist
+                )
             }.sortedWith(
                 compareBy<ShopListItem> { it.distanceMeters ?: Double.MAX_VALUE }
                     .thenBy { it.shop.name }

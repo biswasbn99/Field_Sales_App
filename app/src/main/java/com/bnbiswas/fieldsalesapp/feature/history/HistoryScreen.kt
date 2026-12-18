@@ -205,13 +205,6 @@ private fun CheckInHistoryCard(ci: CheckInEntity, onClick: () -> Unit) {
                 text = "${BusinessDate.formatTime(ci.clientTime)} • ${DistanceCalculator.formatDistance(ci.distanceFromShopM)} • ${ci.outcome.name}",
                 style = MaterialTheme.typography.bodySmall
             )
-            if (ci.flags.isNotEmpty()) {
-                Text(
-                    text = "Flags: ${ci.flags.joinToString(", ")}",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.secondary
-                )
-            }
             Text(
                 text = "Tap to view full visit details",
                 style = MaterialTheme.typography.labelSmall,
@@ -238,13 +231,6 @@ private fun OrderHistoryCard(ow: OrderWithLines, onClick: () -> Unit, onEdit: ()
                 text = "${ow.lines.size} item(s) • Total: ${BusinessDate.formatBdtFromPaisa(order.totalPaisa)} • ${order.status.name}",
                 style = MaterialTheme.typography.bodyMedium
             )
-            if (order.flags.isNotEmpty()) {
-                Text(
-                    text = "Flags: ${order.flags.joinToString(", ")}",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.error
-                )
-            }
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -300,9 +286,6 @@ private fun VisitDetailsDialog(ci: CheckInEntity, onDismiss: () -> Unit) {
                 ci.outOfRangeReason?.let { Text("Out-of-range reason: $it") }
                 ci.noOrderReason?.let { Text("No-order reason: $it") }
                 ci.note?.let { Text("Note: $it") }
-                if (ci.flags.isNotEmpty()) {
-                    Text("Flags: ${ci.flags.joinToString(", ")}", color = MaterialTheme.colorScheme.secondary)
-                }
             }
         },
         confirmButton = {
@@ -334,9 +317,6 @@ private fun OrderDetailsDialog(
                 order.note?.let { Text("Note: $it") }
                 order.cancelledReason?.let {
                     Text("Cancelled reason: $it", color = MaterialTheme.colorScheme.error)
-                }
-                if (order.flags.isNotEmpty()) {
-                    Text("Flags: ${order.flags.joinToString(", ")}", color = MaterialTheme.colorScheme.error)
                 }
                 HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
                 Text("Items (${ow.lines.size}):", fontWeight = FontWeight.SemiBold)

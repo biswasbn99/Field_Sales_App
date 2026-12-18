@@ -180,23 +180,6 @@ fun ManagerHomeScreen(
                 }
             }
 
-            Card(
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Row(
-                    modifier = Modifier.padding(10.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Icon(Icons.Default.Info, contentDescription = null)
-                    Text(
-                        text = "Visits appear after the rep's phone syncs.",
-                        style = MaterialTheme.typography.bodySmall
-                    )
-                }
-            }
-
             if (state.summaries.isEmpty()) {
                 EmptyState("No rep activity synced for ${state.visitDate}.")
             } else {
@@ -213,9 +196,9 @@ fun ManagerHomeScreen(
                                     style = MaterialTheme.typography.bodyMedium
                                 )
                                 Text(
-                                    text = "Flags: ${rep.flagCount} • Last sync: ${rep.lastSyncMs?.let { BusinessDate.formatTime(it) } ?: "—"}",
+                                    text = "Last sync: ${rep.lastSyncMs?.let { BusinessDate.formatTime(it) } ?: "—"}",
                                     style = MaterialTheme.typography.bodySmall,
-                                    color = if (rep.flagCount > 0) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                                 if (rep.lastLat != null && rep.lastLng != null) {
                                     val locCtx = LocalContext.current
@@ -315,13 +298,6 @@ fun RepDetailScreen(
                                     "${BusinessDate.formatTime(ci.clientTime)} • ${DistanceCalculator.formatDistance(ci.distanceFromShopM)} • ${ci.outcome}",
                                     style = MaterialTheme.typography.bodySmall
                                 )
-                                if (ci.flags.isNotEmpty()) {
-                                    Text(
-                                        "Flags: ${ci.flags.joinToString(", ")}",
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = MaterialTheme.colorScheme.secondary
-                                    )
-                                }
                             }
                         }
                     }
@@ -346,13 +322,6 @@ fun RepDetailScreen(
                                     "Total: ${BusinessDate.formatBdtFromPaisa(o.totalPaisa)} • ${o.lines.size} items",
                                     style = MaterialTheme.typography.bodyMedium
                                 )
-                                if (o.flags.isNotEmpty()) {
-                                    Text(
-                                        "Flags: ${o.flags.joinToString(", ")}",
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = MaterialTheme.colorScheme.error
-                                    )
-                                }
                             }
                         }
                     }
@@ -445,9 +414,6 @@ fun VisitDetailScreen(
             ci.outOfRangeReason?.let { Text("Out-of-range reason: $it") }
             ci.noOrderReason?.let { Text("No-order reason: $it") }
             ci.note?.let { Text("Note: $it") }
-            if (ci.flags.isNotEmpty()) {
-                Text("Flags: ${ci.flags.joinToString(", ")}", color = MaterialTheme.colorScheme.error)
-            }
 
             OutlinedButton(
                 onClick = {
@@ -581,9 +547,6 @@ fun OrderDetailScreen(
                     Spacer(Modifier.padding(4.dp))
                     Text("Open Order Location in Maps")
                 }
-            }
-            if (o.flags.isNotEmpty()) {
-                Text("Flags: ${o.flags.joinToString(", ")}", color = MaterialTheme.colorScheme.error)
             }
             if (o.reviewed) {
                 AssistChip(onClick = {}, label = { Text("Reviewed") })

@@ -48,6 +48,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import com.bnbiswas.fieldsalesapp.core.location.DistanceCalculator
+import com.bnbiswas.fieldsalesapp.core.time.BusinessDate
 import com.bnbiswas.fieldsalesapp.core.ui.components.EmptyState
 import com.bnbiswas.fieldsalesapp.feature.auth.AuthRepository
 import com.google.android.gms.location.LocationServices
@@ -111,8 +112,8 @@ class ShopsViewModel @Inject constructor(
             }.combine(filterFlow) { items, filter ->
                 when (filter) {
                     ShopFilterChip.ALL -> items
-                    ShopFilterChip.NOT_VISITED -> items.filter { it.status == ShopVisitStatus.NOT_VISITED }
-                    ShopFilterChip.VISITED -> items.filter { it.status == ShopVisitStatus.VISITED }
+                    ShopFilterChip.NOT_VISITED -> items.filter { !it.isVisited }
+                    ShopFilterChip.VISITED -> items.filter { it.isVisited }
                     ShopFilterChip.ORDER_TAKEN -> items.filter { it.status == ShopVisitStatus.ORDER_TAKEN }
                 }
             }.collect { filtered ->
@@ -310,6 +311,13 @@ private fun ShopRowCard(
                         text = "${DistanceCalculator.formatDistance(d)} away",
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.primary
+                    )
+                }
+                item.lastVisitedAt?.let { visitedMs ->
+                    Text(
+                        text = "Visited: ${BusinessDate.formatDateTime(visitedMs)}",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.secondary
                     )
                 }
             }
