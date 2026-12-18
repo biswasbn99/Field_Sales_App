@@ -24,6 +24,7 @@ class PullSyncer @Inject constructor(
 ) {
     private val shopDao = db.shopDao()
     private val productDao = db.productDao()
+    private val checkInDao = db.checkInDao()
     private val metaDao = db.syncMetaDao()
     private val logDao = db.syncLogDao()
 
@@ -56,6 +57,15 @@ class PullSyncer @Inject constructor(
             productDao.upsertAll(products.map { it.toEntity() })
             val maxUpdated = maxOf(lastProducts, products.maxOf { it.updatedAt })
             metaDao.upsert(SyncMetaEntity(KEY_LAST_PULL_PRODUCTS, maxUpdated.toString()))
+        }
+
+        // Pull check-ins before orders so OrderEntity.checkInId foreign key is satisfied on re-login
+        val checkIns = remote.pullRepCheckIns(repId)
+        for (ci in checkIns) {
+            val existing = checkInDao.getById(ci.id)
+            if (existing == null) {
+                checkInDao.upsert(ci.toEntity())
+            }
         }
 
         val orders = remote.pullRepOrders(repId, lastOrders)

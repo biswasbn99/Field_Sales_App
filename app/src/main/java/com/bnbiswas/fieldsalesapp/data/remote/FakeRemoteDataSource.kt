@@ -80,6 +80,11 @@ class FakeRemoteDataSource : RemoteDataSource, PhotoUploader {
         return products.values.filter { it.updatedAt > updatedAfter }
     }
 
+    override suspend fun pullRepCheckIns(repId: String): List<CheckInDto> {
+        maybeDelayAndFail()
+        return checkIns.values.filter { it.repId == repId }
+    }
+
     override suspend fun pullRepOrders(repId: String, updatedAfter: Long): List<OrderDto> {
         maybeDelayAndFail()
         return orders.values.filter { it.repId == repId && it.updatedAt > updatedAfter }

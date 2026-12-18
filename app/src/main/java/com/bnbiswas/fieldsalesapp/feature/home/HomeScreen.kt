@@ -339,29 +339,6 @@ fun HomeScreen(
                 Spacer(Modifier.padding(4.dp))
                 Text("Today's Visits & Orders")
             }
-
-            OutlinedButton(
-                onClick = onOpenSyncStatus,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 56.dp)
-            ) {
-                Icon(Icons.Default.Sync, contentDescription = null)
-                Spacer(Modifier.padding(4.dp))
-                Text("Sync Queue & Status")
-            }
-
-            OutlinedButton(
-                onClick = viewModel::pullNow,
-                enabled = !state.isSyncing,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 56.dp)
-            ) {
-                Icon(Icons.Default.Refresh, contentDescription = null)
-                Spacer(Modifier.padding(4.dp))
-                Text(if (state.isSyncing) "Updating Master Data..." else "Pull Shops & Products")
-            }
         }
     }
 }

@@ -12,6 +12,7 @@ import com.bnbiswas.fieldsalesapp.data.remote.RemoteCallException
 import com.bnbiswas.fieldsalesapp.data.remote.RemoteDataSource
 import com.bnbiswas.fieldsalesapp.data.remote.RemoteExceptionCode
 import com.bnbiswas.fieldsalesapp.domain.model.UserRole
+import com.bnbiswas.fieldsalesapp.sync.ConflictResolver
 import com.bnbiswas.fieldsalesapp.sync.PullSyncer
 import dagger.Lazy
 import javax.inject.Inject
@@ -29,7 +30,8 @@ class AuthRepository @Inject constructor(
     private val db: AppDatabase,
     private val remote: RemoteDataSource,
     private val connectivityObserver: ConnectivityObserver,
-    private val pullSyncerLazy: Lazy<PullSyncer>
+    private val pullSyncerLazy: Lazy<PullSyncer>,
+    private val conflictResolverLazy: Lazy<ConflictResolver>
 ) {
     private val metaDao = db.syncMetaDao()
     private val syncQueueDao = db.syncQueueDao()
@@ -71,8 +73,11 @@ class AuthRepository @Inject constructor(
             )
             saveSession(session)
             if (session.role == UserRole.REP) {
-                // Immediately pull Firestore master data into Room so offline mode works right away
-                runCatching { pullSyncerLazy.get().pullAll(session.uid) }
+                // Immediately pull Firestore master data + rep's visits & orders into Room
+                runCatching {
+                    val pull = pullSyncerLazy.get().pullAll(session.uid)
+                    conflictResolverLazy.get().resolvePulledOrders(pull.pulledOrders)
+                }
             }
             AppResult.Success(session)
         } catch (e: RemoteCallException) {

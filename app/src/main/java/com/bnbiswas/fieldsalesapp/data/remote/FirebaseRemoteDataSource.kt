@@ -116,14 +116,26 @@ class FirebaseRemoteDataSource @Inject constructor(
         }
     }
 
+    override suspend fun pullRepCheckIns(repId: String): List<CheckInDto> {
+        return try {
+            val snapshot = firestore.collection("checkins")
+                .whereEqualTo("repId", repId)
+                .get()
+                .await()
+            snapshot.documents.mapNotNull { it.toCheckInDto() }
+        } catch (e: Exception) {
+            throw mapFirebaseException(e)
+        }
+    }
+
     override suspend fun pullRepOrders(repId: String, updatedAfter: Long): List<OrderDto> {
         return try {
             val snapshot = firestore.collection("orders")
                 .whereEqualTo("repId", repId)
-                .whereGreaterThan("updatedAt", updatedAfter)
                 .get()
                 .await()
             snapshot.documents.mapNotNull { it.toOrderDto() }
+                .filter { it.updatedAt > updatedAfter }
         } catch (e: Exception) {
             throw mapFirebaseException(e)
         }

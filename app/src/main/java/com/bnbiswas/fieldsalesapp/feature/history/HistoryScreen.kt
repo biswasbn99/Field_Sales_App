@@ -10,12 +10,16 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -24,20 +28,24 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Tab
 import androidx.compose.material3.TabRow
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
+import coil.compose.AsyncImage
 import com.bnbiswas.fieldsalesapp.core.location.DistanceCalculator
 import com.bnbiswas.fieldsalesapp.core.time.BusinessDate
 import com.bnbiswas.fieldsalesapp.core.time.TrustedClock
@@ -53,6 +61,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
+import java.io.File
 import javax.inject.Inject
 
 data class HistoryUiState(
@@ -93,6 +102,23 @@ fun HistoryScreen(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     var selectedTab by remember { mutableIntStateOf(0) }
+    var selectedVisit by remember { mutableStateOf<CheckInEntity?>(null) }
+    var selectedOrder by remember { mutableStateOf<OrderWithLines?>(null) }
+
+    selectedVisit?.let { ci ->
+        VisitDetailsDialog(ci = ci, onDismiss = { selectedVisit = null })
+    }
+
+    selectedOrder?.let { ow ->
+        OrderDetailsDialog(
+            ow = ow,
+            onDismiss = { selectedOrder = null },
+            onEdit = {
+                selectedOrder = null
+                onEditOrder(ow.order.id)
+            }
+        )
+    }
 
     Scaffold(
         topBar = {
@@ -135,7 +161,7 @@ fun HistoryScreen(
                         verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
                         items(state.checkIns, key = { it.id }) { ci ->
-                            CheckInHistoryCard(ci)
+                            CheckInHistoryCard(ci = ci, onClick = { selectedVisit = ci })
                         }
                     }
                 }
@@ -150,7 +176,11 @@ fun HistoryScreen(
                         verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
                         items(state.orders, key = { it.order.id }) { ow ->
-                            OrderHistoryCard(ow, onEdit = { onEditOrder(ow.order.id) })
+                            OrderHistoryCard(
+                                ow = ow,
+                                onClick = { selectedOrder = ow },
+                                onEdit = { onEditOrder(ow.order.id) }
+                            )
                         }
                     }
                 }
@@ -160,8 +190,8 @@ fun HistoryScreen(
 }
 
 @Composable
-private fun CheckInHistoryCard(ci: CheckInEntity) {
-    Card(modifier = Modifier.fillMaxWidth()) {
+private fun CheckInHistoryCard(ci: CheckInEntity, onClick: () -> Unit) {
+    Card(onClick = onClick, modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -169,7 +199,7 @@ private fun CheckInHistoryCard(ci: CheckInEntity) {
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(ci.shopName, fontWeight = FontWeight.SemiBold)
-                AssistChip(onClick = {}, label = { Text(ci.syncStatus.name) })
+                AssistChip(onClick = onClick, label = { Text(ci.syncStatus.name) })
             }
             Text(
                 text = "${BusinessDate.formatTime(ci.clientTime)} • ${DistanceCalculator.formatDistance(ci.distanceFromShopM)} • ${ci.outcome.name}",
@@ -182,14 +212,19 @@ private fun CheckInHistoryCard(ci: CheckInEntity) {
                     color = MaterialTheme.colorScheme.secondary
                 )
             }
+            Text(
+                text = "Tap to view full visit details",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.primary
+            )
         }
     }
 }
 
 @Composable
-private fun OrderHistoryCard(ow: OrderWithLines, onEdit: () -> Unit) {
+private fun OrderHistoryCard(ow: OrderWithLines, onClick: () -> Unit, onEdit: () -> Unit) {
     val order = ow.order
-    Card(modifier = Modifier.fillMaxWidth()) {
+    Card(onClick = onClick, modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -197,7 +232,7 @@ private fun OrderHistoryCard(ow: OrderWithLines, onEdit: () -> Unit) {
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(order.customerName, fontWeight = FontWeight.SemiBold)
-                AssistChip(onClick = {}, label = { Text(order.syncStatus.name) })
+                AssistChip(onClick = onClick, label = { Text(order.syncStatus.name) })
             }
             Text(
                 text = "${ow.lines.size} item(s) • Total: ${BusinessDate.formatBdtFromPaisa(order.totalPaisa)} • ${order.status.name}",
@@ -210,14 +245,131 @@ private fun OrderHistoryCard(ow: OrderWithLines, onEdit: () -> Unit) {
                     color = MaterialTheme.colorScheme.error
                 )
             }
-            if (order.status == OrderStatus.PLACED) {
-                Spacer(Modifier.height(4.dp))
-                OutlinedButton(onClick = onEdit) {
-                    Icon(Icons.Default.Edit, contentDescription = null)
-                    Spacer(Modifier.padding(4.dp))
-                    Text("Edit Order")
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = "Tap to view order details",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.primary
+                )
+                if (order.status == OrderStatus.PLACED) {
+                    OutlinedButton(onClick = onEdit) {
+                        Icon(Icons.Default.Edit, contentDescription = null)
+                        Spacer(Modifier.padding(4.dp))
+                        Text("Edit Order")
+                    }
                 }
             }
         }
     }
+}
+
+@Composable
+private fun VisitDetailsDialog(ci: CheckInEntity, onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(ci.shopName, fontWeight = FontWeight.Bold) },
+        text = {
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                val photoModel = when {
+                    ci.photoLocalPath.startsWith("http") -> ci.photoLocalPath
+                    ci.photoLocalPath.isNotBlank() && File(ci.photoLocalPath).exists() -> File(ci.photoLocalPath)
+                    else -> null
+                }
+                if (photoModel != null) {
+                    AsyncImage(
+                        model = photoModel,
+                        contentDescription = "Check-in photo",
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(180.dp)
+                    )
+                }
+                Text("Time: ${BusinessDate.formatDateTime(ci.clientTime)}")
+                Text("Outcome: ${ci.outcome.name}")
+                Text("Distance: ${DistanceCalculator.formatDistance(ci.distanceFromShopM)}")
+                Text("GPS: ${ci.lat}, ${ci.lng} (±${ci.accuracyM.toInt()}m, ${ci.locationSource.name})")
+                Text("Sync Status: ${ci.syncStatus.name}")
+                ci.outOfRangeReason?.let { Text("Out-of-range reason: $it") }
+                ci.noOrderReason?.let { Text("No-order reason: $it") }
+                ci.note?.let { Text("Note: $it") }
+                if (ci.flags.isNotEmpty()) {
+                    Text("Flags: ${ci.flags.joinToString(", ")}", color = MaterialTheme.colorScheme.secondary)
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss) { Text("Close") }
+        }
+    )
+}
+
+@Composable
+private fun OrderDetailsDialog(
+    ow: OrderWithLines,
+    onDismiss: () -> Unit,
+    onEdit: () -> Unit
+) {
+    val order = ow.order
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("Order — ${order.customerName}", fontWeight = FontWeight.Bold) },
+        text = {
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                Text("Time: ${BusinessDate.formatDateTime(order.clientTime)}")
+                Text("Status: ${order.status.name} • Sync: ${order.syncStatus.name}")
+                if (order.lat != 0.0 || order.lng != 0.0) {
+                    Text("GPS: ${order.lat}, ${order.lng}", style = MaterialTheme.typography.bodySmall)
+                }
+                order.note?.let { Text("Note: $it") }
+                order.cancelledReason?.let {
+                    Text("Cancelled reason: $it", color = MaterialTheme.colorScheme.error)
+                }
+                if (order.flags.isNotEmpty()) {
+                    Text("Flags: ${order.flags.joinToString(", ")}", color = MaterialTheme.colorScheme.error)
+                }
+                HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
+                Text("Items (${ow.lines.size}):", fontWeight = FontWeight.SemiBold)
+                ow.lines.forEach { line ->
+                    val lineTotal = line.unitPricePaisa * line.qty.toLong()
+                    Text(
+                        "• ${line.productName} × ${line.qty} @ ${BusinessDate.formatBdtFromPaisa(line.unitPricePaisa)} = ${BusinessDate.formatBdtFromPaisa(lineTotal)}",
+                        style = MaterialTheme.typography.bodySmall
+                    )
+                    line.currentPricePaisaAtSync?.let { cur ->
+                        Text(
+                            "  (Server price at sync: ${BusinessDate.formatBdtFromPaisa(cur)})",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.error
+                        )
+                    }
+                }
+                HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
+                Text(
+                    "Total: ${BusinessDate.formatBdtFromPaisa(order.totalPaisa)}",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.primary
+                )
+            }
+        },
+        confirmButton = {
+            if (order.status == OrderStatus.PLACED) {
+                TextButton(onClick = onEdit) { Text("Edit Order") }
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text("Close") }
+        }
+    )
 }

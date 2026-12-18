@@ -39,6 +39,7 @@ interface RemoteDataSource {
 
     suspend fun pullAssignedShops(repId: String, updatedAfter: Long): List<ShopDto>
     suspend fun pullProducts(updatedAfter: Long): List<ProductDto>
+    suspend fun pullRepCheckIns(repId: String): List<CheckInDto>
     suspend fun pullRepOrders(repId: String, updatedAfter: Long): List<OrderDto>
 
     suspend fun uploadCheckIn(checkIn: CheckInDto): Long
