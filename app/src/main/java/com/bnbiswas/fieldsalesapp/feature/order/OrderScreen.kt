@@ -59,6 +59,7 @@ import com.bnbiswas.fieldsalesapp.domain.usecase.PlaceOrderRequest
 import com.bnbiswas.fieldsalesapp.domain.usecase.PlaceOrderUseCase
 import com.bnbiswas.fieldsalesapp.feature.auth.AuthRepository
 import com.bnbiswas.fieldsalesapp.sync.PullSyncer
+import com.bnbiswas.fieldsalesapp.sync.SyncScheduler
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -89,6 +90,7 @@ class OrderViewModel @Inject constructor(
     private val authRepository: AuthRepository,
     private val placeOrderUseCase: PlaceOrderUseCase,
     private val editOrderUseCase: EditOrderUseCase,
+    private val syncScheduler: SyncScheduler,
     private val clock: TrustedClock,
     private val dispatchers: DispatcherProvider
 ) : ViewModel() {
@@ -229,6 +231,7 @@ class OrderViewModel @Inject constructor(
             when (result) {
                 null -> _uiState.update { it.copy(isSaving = false, error = "Missing shop or check-in context.") }
                 is AppResult.Success -> {
+                    syncScheduler.triggerImmediate(expedited = true)
                     _uiState.update { it.copy(isSaving = false) }
                     onSaved()
                 }

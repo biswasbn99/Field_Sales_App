@@ -16,6 +16,9 @@ interface SyncQueueDao {
     @Query("SELECT * FROM sync_queue WHERE state = 'PENDING' AND nextRetryAt <= :nowMs ORDER BY seq ASC")
     suspend fun getReadyPending(nowMs: Long): List<SyncQueueEntity>
 
+    @Query("SELECT state FROM sync_queue WHERE seq = :seq LIMIT 1")
+    suspend fun getState(seq: Long): QueueState?
+
     @Query("SELECT * FROM sync_queue WHERE state IN ('PENDING', 'IN_PROGRESS', 'FAILED', 'REJECTED', 'BLOCKED') ORDER BY seq ASC")
     fun observeActiveQueue(): Flow<List<SyncQueueEntity>>
 

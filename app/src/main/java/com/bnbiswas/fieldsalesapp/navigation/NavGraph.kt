@@ -30,6 +30,7 @@ import com.bnbiswas.fieldsalesapp.feature.order.OrderScreen
 import com.bnbiswas.fieldsalesapp.feature.shops.ShopListScreen
 import com.bnbiswas.fieldsalesapp.feature.splash.SplashDestination
 import com.bnbiswas.fieldsalesapp.feature.splash.SplashScreen
+import com.bnbiswas.fieldsalesapp.feature.syncstatus.SyncStatusScreen
 
 @Composable
 fun FieldSalesNavGraph(
@@ -134,7 +135,7 @@ fun FieldSalesNavGraph(
             )
         }
         composable(Routes.SYNC_STATUS) {
-            PlaceholderScreen("Sync Status Screen (Phase 7)", onBack = { navController.popBackStack() })
+            SyncStatusScreen(onBack = { navController.popBackStack() })
         }
         composable(Routes.SETTINGS) {
             PlaceholderScreen("Settings Screen (Phase 8)", onBack = { navController.popBackStack() })

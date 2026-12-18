@@ -73,6 +73,7 @@ import com.bnbiswas.fieldsalesapp.domain.usecase.PerformCheckInRequest
 import com.bnbiswas.fieldsalesapp.domain.usecase.PerformCheckInUseCase
 import com.bnbiswas.fieldsalesapp.feature.auth.AuthRepository
 import com.bnbiswas.fieldsalesapp.feature.shops.ShopRepository
+import com.bnbiswas.fieldsalesapp.sync.SyncScheduler
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -112,6 +113,7 @@ class CheckInViewModel @Inject constructor(
     private val locationProvider: LocationProvider,
     private val imageCompressor: ImageCompressor,
     private val performCheckInUseCase: PerformCheckInUseCase,
+    private val syncScheduler: SyncScheduler,
     private val clock: TrustedClock,
     private val dispatchers: DispatcherProvider
 ) : ViewModel() {
@@ -233,6 +235,7 @@ class CheckInViewModel @Inject constructor(
             }
             when (result) {
                 is AppResult.Success -> {
+                    syncScheduler.triggerImmediate(expedited = true)
                     _uiState.update { it.copy(isSaving = false) }
                     onSaved(s.outcome, shop.id, result.data.id)
                 }
