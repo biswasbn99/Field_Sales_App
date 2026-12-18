@@ -61,11 +61,6 @@ fun FieldSalesNavGraph(
         }
         composable(Routes.REP_HOME) {
             HomeScreen(
-                onBackToLogin = {
-                    navController.navigate(Routes.LOGIN) {
-                        popUpTo(Routes.REP_HOME) { inclusive = true }
-                    }
-                },
                 onOpenShops = { navController.navigate(Routes.SHOP_LIST) },
                 onOpenHistory = { navController.navigate(Routes.HISTORY) },
                 onOpenSyncStatus = { navController.navigate(Routes.SYNC_STATUS) },
@@ -141,14 +136,14 @@ fun FieldSalesNavGraph(
         }
         composable(Routes.MANAGER_HOME) {
             ManagerHomeScreen(
-                onBackToLogin = {
-                    navController.navigate(Routes.LOGIN) {
-                        popUpTo(Routes.MANAGER_HOME) { inclusive = true }
-                    }
-                },
                 onOpenSettings = { navController.navigate(Routes.SETTINGS) },
                 onOpenRep = { repId, repName, visitDate ->
                     navController.navigate(Routes.repDetail(repId, repName, visitDate))
+                },
+                onUnauthorized = {
+                    navController.navigate(Routes.LOGIN) {
+                        popUpTo(Routes.MANAGER_HOME) { inclusive = true }
+                    }
                 }
             )
         }

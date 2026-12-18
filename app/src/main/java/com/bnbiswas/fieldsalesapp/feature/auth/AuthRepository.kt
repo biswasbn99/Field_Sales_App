@@ -3,6 +3,7 @@ package com.bnbiswas.fieldsalesapp.feature.auth
 import androidx.room.withTransaction
 import com.bnbiswas.fieldsalesapp.core.common.AppError
 import com.bnbiswas.fieldsalesapp.core.common.AppResult
+import com.bnbiswas.fieldsalesapp.core.network.ConnectivityObserver
 import com.bnbiswas.fieldsalesapp.data.local.AppDatabase
 import com.bnbiswas.fieldsalesapp.data.local.entity.ProductEntity
 import com.bnbiswas.fieldsalesapp.data.local.entity.ShopEntity
@@ -11,6 +12,8 @@ import com.bnbiswas.fieldsalesapp.data.remote.RemoteCallException
 import com.bnbiswas.fieldsalesapp.data.remote.RemoteDataSource
 import com.bnbiswas.fieldsalesapp.data.remote.RemoteExceptionCode
 import com.bnbiswas.fieldsalesapp.domain.model.UserRole
+import com.bnbiswas.fieldsalesapp.sync.PullSyncer
+import dagger.Lazy
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -24,7 +27,9 @@ data class CachedSession(
 @Singleton
 class AuthRepository @Inject constructor(
     private val db: AppDatabase,
-    private val remote: RemoteDataSource
+    private val remote: RemoteDataSource,
+    private val connectivityObserver: ConnectivityObserver,
+    private val pullSyncerLazy: Lazy<PullSyncer>
 ) {
     private val metaDao = db.syncMetaDao()
     private val syncQueueDao = db.syncQueueDao()
@@ -65,6 +70,10 @@ class AuthRepository @Inject constructor(
                 role = profile.role
             )
             saveSession(session)
+            if (session.role == UserRole.REP) {
+                // Immediately pull Firestore master data into Room so offline mode works right away
+                runCatching { pullSyncerLazy.get().pullAll(session.uid) }
+            }
             AppResult.Success(session)
         } catch (e: RemoteCallException) {
             when (e.code) {
@@ -113,6 +122,11 @@ class AuthRepository @Inject constructor(
     }
 
     suspend fun logout(): AppResult<Unit> {
+        if (!connectivityObserver.isCurrentlyConnected()) {
+            return AppResult.Error(
+                AppError.Network("Internet connection is required to log out.")
+            )
+        }
         val unsynced = syncQueueDao.getUnsyncedCount()
         if (unsynced > 0) {
             return AppResult.Error(

@@ -127,9 +127,9 @@ class ManagerHomeViewModel @Inject constructor(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ManagerHomeScreen(
-    onBackToLogin: () -> Unit,
     onOpenSettings: () -> Unit,
     onOpenRep: (String, String, String) -> Unit,
+    onUnauthorized: () -> Unit,
     viewModel: ManagerHomeViewModel = hiltViewModel()
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -138,11 +138,6 @@ fun ManagerHomeScreen(
         topBar = {
             TopAppBar(
                 title = { Text("Manager Dashboard") },
-                navigationIcon = {
-                    IconButton(onClick = onBackToLogin) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
-                    }
-                },
                 actions = {
                     IconButton(onClick = onOpenSettings) {
                         Icon(Icons.Default.Settings, contentDescription = "Settings")
@@ -154,7 +149,7 @@ fun ManagerHomeScreen(
         if (!state.authorized) {
             ErrorState(
                 message = "Access restricted to manager accounts.",
-                onRetry = onBackToLogin,
+                onRetry = onUnauthorized,
                 modifier = Modifier.padding(padding)
             )
             return@Scaffold

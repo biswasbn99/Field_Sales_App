@@ -143,7 +143,7 @@ class PushSyncer @Inject constructor(
         )
 
         val syncedAt = remote.uploadCheckIn(dto)
-        checkInDao.upsert(
+        checkInDao.update(
             ci.copy(
                 flags = flags,
                 photoRemotePath = remotePath,

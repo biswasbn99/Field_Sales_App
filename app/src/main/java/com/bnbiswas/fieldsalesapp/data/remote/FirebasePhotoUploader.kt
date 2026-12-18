@@ -57,12 +57,16 @@ class FirebasePhotoUploader @Inject constructor(
     }
 
     private suspend fun uploadToFirestoreFallback(checkInId: String, file: File): Pair<String, String> {
-        val bytes = file.readBytes()
-        val encoded = Base64.encodeToString(bytes, Base64.NO_WRAP)
-        val firestorePath = "checkins/$checkInId/photo/main"
-        firestore.document(firestorePath)
-            .set(mapOf("data" to encoded, "sizeBytes" to bytes.size.toLong()))
-            .await()
-        return firestorePath to "firestore://$firestorePath"
+        return try {
+            val bytes = file.readBytes()
+            val encoded = Base64.encodeToString(bytes, Base64.NO_WRAP)
+            val firestorePath = "checkins/$checkInId/photo/main"
+            firestore.document(firestorePath)
+                .set(mapOf("data" to encoded, "sizeBytes" to bytes.size.toLong()))
+                .await()
+            firestorePath to "firestore://$firestorePath"
+        } catch (e: Exception) {
+            throw mapFirebaseException(e)
+        }
     }
 }

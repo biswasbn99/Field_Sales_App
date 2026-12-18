@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Settings
@@ -53,6 +52,7 @@ import com.bnbiswas.fieldsalesapp.data.local.AppDatabase
 import com.bnbiswas.fieldsalesapp.feature.auth.AuthRepository
 import com.bnbiswas.fieldsalesapp.feature.shops.ShopRepository
 import com.bnbiswas.fieldsalesapp.sync.PullSyncer
+import com.bnbiswas.fieldsalesapp.sync.SyncScheduler
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -81,6 +81,7 @@ class HomeViewModel @Inject constructor(
     private val authRepository: AuthRepository,
     private val shopRepository: ShopRepository,
     private val connectivityObserver: ConnectivityObserver,
+    private val syncScheduler: SyncScheduler,
     private val clock: TrustedClock
 ) : ViewModel() {
 
@@ -112,7 +113,10 @@ class HomeViewModel @Inject constructor(
                 val badge = when {
                     !online -> SyncBadgeState(GlobalSyncStatus.OFFLINE, unsynced)
                     failed > 0 -> SyncBadgeState(GlobalSyncStatus.FAILED, failed)
-                    unsynced > 0 -> SyncBadgeState(GlobalSyncStatus.PENDING, unsynced)
+                    unsynced > 0 -> {
+                        syncScheduler.triggerImmediate(expedited = false)
+                        SyncBadgeState(GlobalSyncStatus.PENDING, unsynced)
+                    }
                     else -> SyncBadgeState(GlobalSyncStatus.ALL_SYNCED, 0)
                 }
                 HomeUiState(
@@ -149,7 +153,6 @@ class HomeViewModel @Inject constructor(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(
-    onBackToLogin: () -> Unit,
     onOpenShops: () -> Unit,
     onOpenHistory: () -> Unit,
     onOpenSyncStatus: () -> Unit,
@@ -162,11 +165,6 @@ fun HomeScreen(
         topBar = {
             TopAppBar(
                 title = { Text("Field Sales") },
-                navigationIcon = {
-                    IconButton(onClick = onBackToLogin) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back to Login")
-                    }
-                },
                 actions = {
                     SyncBadge(state = state.syncBadge, onClick = onOpenSyncStatus)
                     IconButton(onClick = onOpenSettings) {

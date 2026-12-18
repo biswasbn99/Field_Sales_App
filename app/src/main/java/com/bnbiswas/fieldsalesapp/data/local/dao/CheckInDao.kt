@@ -5,6 +5,7 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Transaction
+import androidx.room.Update
 import com.bnbiswas.fieldsalesapp.data.local.entity.CheckInEntity
 import com.bnbiswas.fieldsalesapp.data.local.entity.SyncLogEntity
 import com.bnbiswas.fieldsalesapp.data.local.entity.SyncQueueEntity
@@ -27,6 +28,9 @@ interface CheckInDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsert(checkIn: CheckInEntity)
+
+    @Update
+    suspend fun update(checkIn: CheckInEntity)
 
     @Query("UPDATE checkins SET syncStatus = :status, syncedAt = :syncedAt, photoRemotePath = COALESCE(:photoRemotePath, photoRemotePath) WHERE id = :id")
     suspend fun updateSyncState(id: String, status: SyncStatus, syncedAt: Long?, photoRemotePath: String?)

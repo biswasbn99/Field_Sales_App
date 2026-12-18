@@ -20,12 +20,14 @@ service cloud.firestore {
     }
     match /checkins/{id} {
       allow create: if isRep() && request.resource.data.repId == request.auth.uid;
+      allow update: if isRep() && resource.data.repId == request.auth.uid
+                    && request.resource.data.repId == request.auth.uid;
       allow read: if isManager() || (isRep() && resource.data.repId == request.auth.uid);
-      allow update, delete: if false;
+      allow delete: if false;
 
       // Fallback Base64 photo sub-document (used only if Storage is unavailable on Spark plan)
       match /photo/main {
-        allow create: if isRep();
+        allow create, update: if isRep();
         allow read: if isManager() || isRep();
       }
     }

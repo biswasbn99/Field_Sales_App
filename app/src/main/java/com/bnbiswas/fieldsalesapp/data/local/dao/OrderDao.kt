@@ -92,9 +92,16 @@ interface OrderDao {
         insertSyncLog(log)
     }
 
+    @Query("SELECT EXISTS(SELECT 1 FROM orders WHERE id = :orderId)")
+    suspend fun exists(orderId: String): Boolean
+
     @Transaction
     suspend fun replaceOrderFromServer(order: OrderEntity, lines: List<OrderLineEntity>) {
-        upsertOrder(order)
+        if (exists(order.id)) {
+            updateOrder(order)
+        } else {
+            insertOrder(order)
+        }
         deleteLinesForOrder(order.id)
         upsertLines(lines)
     }
