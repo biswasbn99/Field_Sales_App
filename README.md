@@ -34,7 +34,7 @@ All demo accounts are pre-provisioned in Firebase Auth and Firestore (`users/{ui
 
 - **Password (all accounts):** `Demo1234!`
 - **Sales Reps:** `rep1@demo.com`, `rep2@demo.com`, `rep3@demo.com`, `rep4@demo.com`, `rep5@demo.com`, `rep6@demo.com`
-- **Managers:** `manager@demo.com`, `manager1@demo.com`, `manager2@demo.com`, `manager3@demo.com`
+- **Manager:** `manager@demo.com`
 
 ---
 
