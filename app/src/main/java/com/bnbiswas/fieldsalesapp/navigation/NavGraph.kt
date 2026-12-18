@@ -1,19 +1,6 @@
 package com.bnbiswas.fieldsalesapp.navigation
 
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -26,7 +13,12 @@ import com.bnbiswas.fieldsalesapp.feature.auth.LoginScreen
 import com.bnbiswas.fieldsalesapp.feature.checkin.CheckInScreen
 import com.bnbiswas.fieldsalesapp.feature.history.HistoryScreen
 import com.bnbiswas.fieldsalesapp.feature.home.HomeScreen
+import com.bnbiswas.fieldsalesapp.feature.manager.ManagerHomeScreen
+import com.bnbiswas.fieldsalesapp.feature.manager.OrderDetailScreen
+import com.bnbiswas.fieldsalesapp.feature.manager.RepDetailScreen
+import com.bnbiswas.fieldsalesapp.feature.manager.VisitDetailScreen
 import com.bnbiswas.fieldsalesapp.feature.order.OrderScreen
+import com.bnbiswas.fieldsalesapp.feature.settings.SettingsScreen
 import com.bnbiswas.fieldsalesapp.feature.shops.ShopListScreen
 import com.bnbiswas.fieldsalesapp.feature.splash.SplashDestination
 import com.bnbiswas.fieldsalesapp.feature.splash.SplashScreen
@@ -138,45 +130,53 @@ fun FieldSalesNavGraph(
             SyncStatusScreen(onBack = { navController.popBackStack() })
         }
         composable(Routes.SETTINGS) {
-            PlaceholderScreen("Settings Screen (Phase 8)", onBack = { navController.popBackStack() })
+            SettingsScreen(
+                onBack = { navController.popBackStack() },
+                onLoggedOut = {
+                    navController.navigate(Routes.LOGIN) {
+                        popUpTo(0) { inclusive = true }
+                    }
+                }
+            )
         }
         composable(Routes.MANAGER_HOME) {
-            PlaceholderScreen(
-                label = "Manager Home (Phase 8)",
-                onBack = {
+            ManagerHomeScreen(
+                onBackToLogin = {
                     navController.navigate(Routes.LOGIN) {
                         popUpTo(Routes.MANAGER_HOME) { inclusive = true }
                     }
+                },
+                onOpenSettings = { navController.navigate(Routes.SETTINGS) },
+                onOpenRep = { repId, repName, visitDate ->
+                    navController.navigate(Routes.repDetail(repId, repName, visitDate))
                 }
             )
         }
-    }
-}
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-private fun PlaceholderScreen(label: String, onBack: (() -> Unit)? = null) {
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text(label) },
-                navigationIcon = {
-                    if (onBack != null) {
-                        IconButton(onClick = onBack) {
-                            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
-                        }
-                    }
-                }
+        composable(
+            route = Routes.REP_DETAIL,
+            arguments = listOf(
+                navArgument("repId") { type = NavType.StringType },
+                navArgument("repName") { type = NavType.StringType },
+                navArgument("visitDate") { type = NavType.StringType }
             )
-        }
-    ) { padding ->
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(padding),
-            contentAlignment = Alignment.Center
         ) {
-            Text(label)
+            RepDetailScreen(
+                onBack = { navController.popBackStack() },
+                onOpenVisit = { checkInId -> navController.navigate(Routes.visitDetail(checkInId)) },
+                onOpenOrder = { orderId -> navController.navigate(Routes.orderDetail(orderId)) }
+            )
+        }
+        composable(
+            route = Routes.VISIT_DETAIL,
+            arguments = listOf(navArgument("checkInId") { type = NavType.StringType })
+        ) {
+            VisitDetailScreen(onBack = { navController.popBackStack() })
+        }
+        composable(
+            route = Routes.ORDER_DETAIL,
+            arguments = listOf(navArgument("orderId") { type = NavType.StringType })
+        ) {
+            OrderDetailScreen(onBack = { navController.popBackStack() })
         }
     }
 }

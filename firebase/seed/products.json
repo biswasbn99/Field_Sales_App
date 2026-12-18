@@ -1,0 +1,12 @@
+[
+  { "id": "prod-1", "name": "Fresh Soyabean Oil 1L", "sku": "OIL-1L", "unit": "bottle", "pricePaisa": 16500, "priceVersion": 1, "active": true, "updatedAt": 1766000000000 },
+  { "id": "prod-2", "name": "Miniket Rice 5kg", "sku": "RICE-5K", "unit": "bag", "pricePaisa": 38000, "priceVersion": 1, "active": true, "updatedAt": 1766000000000 },
+  { "id": "prod-3", "name": "Lux Soap Bar 100g", "sku": "SOAP-100", "unit": "pcs", "pricePaisa": 4500, "priceVersion": 1, "active": true, "updatedAt": 1766000000000 },
+  { "id": "prod-4", "name": "Ispahani Mirzapore Tea 200g", "sku": "TEA-200", "unit": "pack", "pricePaisa": 11000, "priceVersion": 1, "active": true, "updatedAt": 1766000000000 },
+  { "id": "prod-5", "name": "Pran Mango Juice 250ml", "sku": "JUI-250", "unit": "bottle", "pricePaisa": 3000, "priceVersion": 1, "active": true, "updatedAt": 1766000000000 },
+  { "id": "prod-6", "name": "Aarong Dairy Milk 1L", "sku": "MILK-1L", "unit": "pack", "pricePaisa": 9500, "priceVersion": 1, "active": true, "updatedAt": 1766000000000 },
+  { "id": "prod-7", "name": "Teer Atta 2kg", "sku": "ATTA-2K", "unit": "bag", "pricePaisa": 13000, "priceVersion": 1, "active": true, "updatedAt": 1766000000000 },
+  { "id": "prod-8", "name": "ACI Pure Salt 1kg", "sku": "SALT-1K", "unit": "pack", "pricePaisa": 4000, "priceVersion": 1, "active": true, "updatedAt": 1766000000000 },
+  { "id": "prod-9", "name": "Wheel Washing Powder 500g", "sku": "WASH-500", "unit": "pack", "pricePaisa": 7500, "priceVersion": 1, "active": true, "updatedAt": 1766000000000 },
+  { "id": "prod-10", "name": "Olympic Energy Plus Biscuit", "sku": "BISC-1", "unit": "pack", "pricePaisa": 2000, "priceVersion": 1, "active": true, "updatedAt": 1766000000000 }
+]

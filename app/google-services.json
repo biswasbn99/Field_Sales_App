@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "214397138702",
+    "project_id": "field-sales-app-747fa",
+    "storage_bucket": "field-sales-app-747fa.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:214397138702:android:42275f6a52ee17fed8c95f",
+        "android_client_info": {
+          "package_name": "com.bnbiswas.fieldsalesapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBPXd6B9KAMPLoQS1UcyrfIqLVrQ6-A3g4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -45,8 +45,9 @@ class AuthRepository @Inject constructor(
             val profile = remote.signIn(email, password)
             val previousUid = metaDao.getValue(KEY_UID)
             if (previousUid != null && previousUid != profile.uid) {
+                val isDemoPreview = previousUid == DEMO_REP_UID || previousUid == DEMO_MANAGER_UID
                 val unsynced = syncQueueDao.getUnsyncedCount()
-                if (unsynced > 0) {
+                if (!isDemoPreview && unsynced > 0) {
                     remote.signOut()
                     return AppResult.Error(
                         AppError.Validation(
@@ -78,9 +79,9 @@ class AuthRepository @Inject constructor(
 
     suspend fun loginAsDemoPreview(role: UserRole): CachedSession {
         val session = if (role == UserRole.REP) {
-            CachedSession("demo-rep-1", "Demo Rep", "rep1@demo.com", UserRole.REP)
+            CachedSession(DEMO_REP_UID, "Demo Rep", "rep1@demo.com", UserRole.REP)
         } else {
-            CachedSession("demo-manager-1", "Demo Manager", "manager@demo.com", UserRole.MANAGER)
+            CachedSession(DEMO_MANAGER_UID, "Demo Manager", "manager@demo.com", UserRole.MANAGER)
         }
         saveSession(session)
         if (role == UserRole.REP) {
@@ -148,5 +149,7 @@ class AuthRepository @Inject constructor(
         const val KEY_NAME = "currentUserName"
         const val KEY_EMAIL = "currentUserEmail"
         const val KEY_ROLE = "currentUserRole"
+        const val DEMO_REP_UID = "demo-rep-1"
+        const val DEMO_MANAGER_UID = "demo-manager-1"
     }
 }

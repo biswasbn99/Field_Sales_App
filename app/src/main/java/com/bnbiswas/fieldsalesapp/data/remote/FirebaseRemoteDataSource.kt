@@ -203,43 +203,61 @@ class FirebaseRemoteDataSource @Inject constructor(
     }
 
     override fun observeCheckInsByDate(visitDate: String): Flow<List<CheckInDto>> = callbackFlow {
-        val reg = firestore.collection("checkins")
-            .whereEqualTo("visitDate", visitDate)
-            .addSnapshotListener { snap, err ->
-                if (err != null) return@addSnapshotListener
-                val list = snap?.documents?.mapNotNull { it.toCheckInDto() }.orEmpty()
-                trySend(list)
-            }
+        val reg = try {
+            firestore.collection("checkins")
+                .whereEqualTo("visitDate", visitDate)
+                .addSnapshotListener { snap, err ->
+                    if (err != null) return@addSnapshotListener
+                    val list = snap?.documents?.mapNotNull { it.toCheckInDto() }.orEmpty()
+                    trySend(list)
+                }
+        } catch (_: IllegalStateException) {
+            trySend(emptyList())
+            close()
+            return@callbackFlow
+        }
         awaitClose { reg.remove() }
     }
 
     override fun observeOrdersByDate(visitDate: String): Flow<List<OrderDto>> = callbackFlow {
-        val reg = firestore.collection("orders")
-            .whereEqualTo("visitDate", visitDate)
-            .addSnapshotListener { snap, err ->
-                if (err != null) return@addSnapshotListener
-                val list = snap?.documents?.mapNotNull { it.toOrderDto() }.orEmpty()
-                trySend(list)
-            }
+        val reg = try {
+            firestore.collection("orders")
+                .whereEqualTo("visitDate", visitDate)
+                .addSnapshotListener { snap, err ->
+                    if (err != null) return@addSnapshotListener
+                    val list = snap?.documents?.mapNotNull { it.toOrderDto() }.orEmpty()
+                    trySend(list)
+                }
+        } catch (_: IllegalStateException) {
+            trySend(emptyList())
+            close()
+            return@callbackFlow
+        }
         awaitClose { reg.remove() }
     }
 
     override fun observeAllReps(): Flow<List<UserProfileDto>> = callbackFlow {
-        val reg = firestore.collection("users")
-            .whereEqualTo("role", UserRole.REP.raw)
-            .addSnapshotListener { snap, err ->
-                if (err != null) return@addSnapshotListener
-                val list = snap?.documents?.mapNotNull { doc ->
-                    UserProfileDto(
-                        uid = doc.id,
-                        name = doc.getString("name") ?: doc.id,
-                        email = doc.getString("email") ?: "",
-                        role = UserRole.REP,
-                        active = doc.getBoolean("active") ?: true
-                    )
-                }.orEmpty()
-                trySend(list)
-            }
+        val reg = try {
+            firestore.collection("users")
+                .whereEqualTo("role", UserRole.REP.raw)
+                .addSnapshotListener { snap, err ->
+                    if (err != null) return@addSnapshotListener
+                    val list = snap?.documents?.mapNotNull { doc ->
+                        UserProfileDto(
+                            uid = doc.id,
+                            name = doc.getString("name") ?: doc.id,
+                            email = doc.getString("email") ?: "",
+                            role = UserRole.REP,
+                            active = doc.getBoolean("active") ?: true
+                        )
+                    }.orEmpty()
+                    trySend(list)
+                }
+        } catch (_: IllegalStateException) {
+            trySend(emptyList())
+            close()
+            return@callbackFlow
+        }
         awaitClose { reg.remove() }
     }
 

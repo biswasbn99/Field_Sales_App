@@ -1,0 +1,12 @@
+[
+  { "id": "shop-1", "name": "Rahim General Store", "address": "Mirpur 10, Dhaka", "lat": 23.8069, "lng": 90.3687, "assignedRepId": "H0c5DCO2npdRTrkECBE9DzclYrk1", "active": true, "updatedAt": 1766000000000 },
+  { "id": "shop-2", "name": "Bismillah Enterprise", "address": "Dhanmondi 27, Dhaka", "lat": 23.7516, "lng": 90.3778, "assignedRepId": "H0c5DCO2npdRTrkECBE9DzclYrk1", "active": true, "updatedAt": 1766000000000 },
+  { "id": "shop-3", "name": "Mayer Doa Mart", "address": "Banani Road 11, Dhaka", "lat": 23.7937, "lng": 90.4066, "assignedRepId": "H0c5DCO2npdRTrkECBE9DzclYrk1", "active": true, "updatedAt": 1766000000000 },
+  { "id": "shop-4", "name": "Dhaka Super Shop", "address": "Uttara Sector 7, Dhaka", "lat": 23.8683, "lng": 90.3982, "assignedRepId": "H0c5DCO2npdRTrkECBE9DzclYrk1", "active": true, "updatedAt": 1766000000000 },
+  { "id": "shop-5", "name": "Khan Brothers", "address": "Motijheel, Dhaka", "lat": 23.7330, "lng": 90.4172, "assignedRepId": "H0c5DCO2npdRTrkECBE9DzclYrk1", "active": true, "updatedAt": 1766000000000 },
+  { "id": "shop-6", "name": "Padma Departmental", "address": "Gulshan 1, Dhaka", "lat": 23.7808, "lng": 90.4161, "assignedRepId": "rhyub8o7M9gqsfbseSRvrKQdenn2", "active": true, "updatedAt": 1766000000000 },
+  { "id": "shop-7", "name": "Green Bangla Mart", "address": "Farmgate, Dhaka", "lat": 23.7561, "lng": 90.3872, "assignedRepId": "rhyub8o7M9gqsfbseSRvrKQdenn2", "active": true, "updatedAt": 1766000000000 },
+  { "id": "shop-8", "name": "Shapla Store", "address": "Mohakhali, Dhaka", "lat": 23.7781, "lng": 90.4036, "assignedRepId": "rhyub8o7M9gqsfbseSRvrKQdenn2", "active": true, "updatedAt": 1766000000000 },
+  { "id": "shop-9", "name": "City Bazar", "address": "Bashundhara R/A, Dhaka", "lat": 23.8191, "lng": 90.4526, "assignedRepId": "rhyub8o7M9gqsfbseSRvrKQdenn2", "active": true, "updatedAt": 1766000000000 },
+  { "id": "shop-10", "name": "Al-Amin Traders", "address": "Jatrabari, Dhaka", "lat": 23.7104, "lng": 90.4349, "assignedRepId": "rhyub8o7M9gqsfbseSRvrKQdenn2", "active": true, "updatedAt": 1766000000000 }
+]
