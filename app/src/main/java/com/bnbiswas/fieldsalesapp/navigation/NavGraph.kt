@@ -12,8 +12,10 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.bnbiswas.fieldsalesapp.domain.model.CheckInOutcome
 import com.bnbiswas.fieldsalesapp.domain.model.UserRole
 import com.bnbiswas.fieldsalesapp.feature.auth.LoginScreen
+import com.bnbiswas.fieldsalesapp.feature.checkin.CheckInScreen
 import com.bnbiswas.fieldsalesapp.feature.home.HomeScreen
 import com.bnbiswas.fieldsalesapp.feature.shops.ShopListScreen
 import com.bnbiswas.fieldsalesapp.feature.splash.SplashDestination
@@ -72,7 +74,27 @@ fun FieldSalesNavGraph(
             route = Routes.CHECK_IN,
             arguments = listOf(navArgument("shopId") { type = NavType.StringType })
         ) {
-            PlaceholderScreen("Check-In Screen (Phase 5)")
+            CheckInScreen(
+                onBack = { navController.popBackStack() },
+                onCheckInComplete = { outcome, shopId, checkInId ->
+                    if (outcome == CheckInOutcome.ORDER_TAKEN) {
+                        navController.navigate(Routes.order(shopId, checkInId)) {
+                            popUpTo(Routes.CHECK_IN) { inclusive = true }
+                        }
+                    } else {
+                        navController.popBackStack()
+                    }
+                }
+            )
+        }
+        composable(
+            route = Routes.ORDER,
+            arguments = listOf(
+                navArgument("shopId") { type = NavType.StringType },
+                navArgument("checkInId") { type = NavType.StringType }
+            )
+        ) {
+            PlaceholderScreen("Order Screen (Phase 6)")
         }
         composable(Routes.HISTORY) {
             PlaceholderScreen("History Screen (Phase 6)")
