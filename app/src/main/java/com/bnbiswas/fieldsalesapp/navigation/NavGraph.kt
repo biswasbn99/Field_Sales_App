@@ -1,0 +1,55 @@
+package com.bnbiswas.fieldsalesapp.navigation
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import com.bnbiswas.fieldsalesapp.feature.splash.SplashDestination
+import com.bnbiswas.fieldsalesapp.feature.splash.SplashScreen
+
+@Composable
+fun FieldSalesNavGraph(
+    navController: NavHostController = rememberNavController()
+) {
+    NavHost(
+        navController = navController,
+        startDestination = Routes.SPLASH
+    ) {
+        composable(Routes.SPLASH) {
+            SplashScreen(
+                onNavigate = { dest ->
+                    val target = when (dest) {
+                        SplashDestination.Login -> Routes.LOGIN
+                        SplashDestination.RepHome -> Routes.REP_HOME
+                        SplashDestination.ManagerHome -> Routes.MANAGER_HOME
+                    }
+                    navController.navigate(target) {
+                        popUpTo(Routes.SPLASH) { inclusive = true }
+                    }
+                }
+            )
+        }
+        composable(Routes.LOGIN) {
+            PlaceholderScreen("Login Screen (Phase 3)")
+        }
+        composable(Routes.REP_HOME) {
+            PlaceholderScreen("Rep Home (Phase 4)")
+        }
+        composable(Routes.MANAGER_HOME) {
+            PlaceholderScreen("Manager Home (Phase 8)")
+        }
+    }
+}
+
+@Composable
+private fun PlaceholderScreen(label: String) {
+    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+        Text(label)
+    }
+}
