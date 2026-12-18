@@ -16,7 +16,10 @@ data class RepDailySummary(
     val ordersCount: Int,
     val totalPaisa: Long,
     val flagCount: Int,
-    val lastSyncMs: Long?
+    val lastSyncMs: Long?,
+    val lastLat: Double? = null,
+    val lastLng: Double? = null,
+    val lastLocationAt: Long? = null
 )
 
 @Singleton
@@ -31,10 +34,12 @@ class ManagerRepository @Inject constructor(
         ) { reps, checkIns, orders ->
             val repIds = (reps.map { it.uid } + checkIns.map { it.repId } + orders.map { it.repId }).distinct()
             val nameById = reps.associate { it.uid to it.name }
+            val repById = reps.associateBy { it.uid }
 
             repIds.map { repId ->
                 val repCheckIns = checkIns.filter { it.repId == repId }
                 val repOrders = orders.filter { it.repId == repId }
+                val profile = repById[repId]
                 val name = nameById[repId]
                     ?: repCheckIns.firstOrNull()?.repName?.takeIf { it.isNotBlank() }
                     ?: repOrders.firstOrNull()?.repName?.takeIf { it.isNotBlank() }
@@ -50,7 +55,10 @@ class ManagerRepository @Inject constructor(
                     ordersCount = repOrders.size,
                     totalPaisa = repOrders.filter { it.status == "PLACED" }.sumOf { it.totalPaisa },
                     flagCount = flags,
-                    lastSyncMs = lastSync
+                    lastSyncMs = lastSync,
+                    lastLat = profile?.lastLat,
+                    lastLng = profile?.lastLng,
+                    lastLocationAt = profile?.lastLocationAt
                 )
             }.sortedBy { it.repName }
         }

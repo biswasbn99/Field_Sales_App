@@ -247,7 +247,10 @@ class FirebaseRemoteDataSource @Inject constructor(
                             name = doc.getString("name") ?: doc.id,
                             email = doc.getString("email") ?: "",
                             role = UserRole.REP,
-                            active = doc.getBoolean("active") ?: true
+                            active = doc.getBoolean("active") ?: true,
+                            lastLat = doc.getDouble("lastLat"),
+                            lastLng = doc.getDouble("lastLng"),
+                            lastLocationAt = doc.readMillis("lastLocationAt")
                         )
                     }.orEmpty()
                     trySend(list)
@@ -258,6 +261,22 @@ class FirebaseRemoteDataSource @Inject constructor(
             return@callbackFlow
         }
         awaitClose { reg.remove() }
+    }
+
+    override suspend fun updateRepLocation(repId: String, lat: Double, lng: Double, atMs: Long) {
+        try {
+            firestore.collection("users").document(repId)
+                .update(
+                    mapOf(
+                        "lastLat" to lat,
+                        "lastLng" to lng,
+                        "lastLocationAt" to atMs
+                    )
+                )
+                .await()
+        } catch (e: Exception) {
+            throw mapFirebaseException(e)
+        }
     }
 
     override suspend fun getCheckInById(checkInId: String): CheckInDto? {
@@ -332,6 +351,8 @@ class FirebaseRemoteDataSource @Inject constructor(
         "shopName" to order.shopName,
         "checkInId" to order.checkInId,
         "visitDate" to order.visitDate,
+        "lat" to order.lat,
+        "lng" to order.lng,
         "status" to order.status,
         "serverVer" to serverVer,
         "lines" to order.lines.map { line ->
@@ -434,6 +455,8 @@ class FirebaseRemoteDataSource @Inject constructor(
             shopName = getString("shopName") ?: "",
             checkInId = getString("checkInId") ?: "",
             visitDate = getString("visitDate") ?: "",
+            lat = getDouble("lat") ?: 0.0,
+            lng = getDouble("lng") ?: 0.0,
             status = getString("status") ?: OrderStatus.PLACED.name,
             serverVer = (getLong("serverVer") ?: 1L).toInt(),
             lines = lines,

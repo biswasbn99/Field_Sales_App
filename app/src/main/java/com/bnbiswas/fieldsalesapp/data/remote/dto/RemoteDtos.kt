@@ -7,7 +7,10 @@ data class UserProfileDto(
     val name: String,
     val email: String,
     val role: UserRole,
-    val active: Boolean
+    val active: Boolean,
+    val lastLat: Double? = null,
+    val lastLng: Double? = null,
+    val lastLocationAt: Long? = null
 )
 
 data class ShopDto(
@@ -74,6 +77,8 @@ data class OrderDto(
     val shopName: String,
     val checkInId: String,
     val visitDate: String,
+    val lat: Double = 0.0,
+    val lng: Double = 0.0,
     val status: String,
     val serverVer: Int,
     val lines: List<OrderLineDto>,

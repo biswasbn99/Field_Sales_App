@@ -44,6 +44,7 @@ interface RemoteDataSource {
     suspend fun uploadCheckIn(checkIn: CheckInDto): Long
     suspend fun createOrder(order: OrderDto): Long
     suspend fun updateOrder(order: OrderDto, baseServerVer: Int): OrderDto
+    suspend fun updateRepLocation(repId: String, lat: Double, lng: Double, atMs: Long)
 
     // Manager real-time & action methods
     fun observeCheckInsByDate(visitDate: String): Flow<List<CheckInDto>>

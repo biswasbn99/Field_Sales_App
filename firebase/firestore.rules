@@ -8,7 +8,10 @@ service cloud.firestore {
 
     match /users/{uid} {
       allow read: if signedIn() && (request.auth.uid == uid || isManager());
-      allow write: if false; // created via Console/seed only
+      allow update: if signedIn() && request.auth.uid == uid
+                    && request.resource.data.diff(resource.data).affectedKeys()
+                       .hasOnly(['lastLat', 'lastLng', 'lastLocationAt']);
+      allow create, delete: if false; // created via Console/seed only
     }
     match /shops/{id} {
       allow read: if signedIn();

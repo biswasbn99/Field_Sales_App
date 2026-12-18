@@ -1,5 +1,15 @@
 package com.bnbiswas.fieldsalesapp.feature.home
 
+import android.Manifest
+import android.annotation.SuppressLint
+import android.content.Context
+import android.content.pm.PackageManager
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import com.bnbiswas.fieldsalesapp.data.remote.RemoteDataSource
+import com.google.android.gms.location.LocationServices
+import com.google.android.gms.location.Priority
+import dagger.hilt.android.qualifiers.ApplicationContext
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -29,11 +39,14 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -77,9 +90,11 @@ data class HomeUiState(
 
 @HiltViewModel
 class HomeViewModel @Inject constructor(
+    @ApplicationContext private val context: Context,
     private val db: AppDatabase,
     private val authRepository: AuthRepository,
     private val shopRepository: ShopRepository,
+    private val remote: RemoteDataSource,
     private val connectivityObserver: ConnectivityObserver,
     private val syncScheduler: SyncScheduler,
     private val clock: TrustedClock
@@ -148,6 +163,39 @@ class HomeViewModel @Inject constructor(
             _uiState.update { it.copy(isSyncing = false) }
         }
     }
+
+    @SuppressLint("MissingPermission")
+    fun reportOnlineLocationIfPermitted() {
+        if (repId.isBlank() || !connectivityObserver.isCurrentlyConnected()) return
+        val fine = ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION)
+        val coarse = ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION)
+        if (fine != PackageManager.PERMISSION_GRANTED && coarse != PackageManager.PERMISSION_GRANTED) return
+
+        runCatching {
+            val client = LocationServices.getFusedLocationProviderClient(context)
+            client.getCurrentLocation(Priority.PRIORITY_BALANCED_POWER_ACCURACY, null)
+                .addOnSuccessListener { loc ->
+                    val targetLoc = loc
+                    if (targetLoc != null) {
+                        viewModelScope.launch {
+                            runCatching {
+                                remote.updateRepLocation(repId, targetLoc.latitude, targetLoc.longitude, clock.nowMillis())
+                            }
+                        }
+                    } else {
+                        client.lastLocation.addOnSuccessListener { last ->
+                            if (last != null) {
+                                viewModelScope.launch {
+                                    runCatching {
+                                        remote.updateRepLocation(repId, last.latitude, last.longitude, clock.nowMillis())
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+        }
+    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -159,7 +207,33 @@ fun HomeScreen(
     onOpenSettings: () -> Unit,
     viewModel: HomeViewModel = hiltViewModel()
 ) {
+    val context = LocalContext.current
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+
+    val locationPermLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestMultiplePermissions()
+    ) { results ->
+        if (results.values.any { it }) {
+            viewModel.reportOnlineLocationIfPermitted()
+        }
+    }
+
+    LaunchedEffect(Unit) {
+        val fineGranted = ContextCompat.checkSelfPermission(
+            context,
+            Manifest.permission.ACCESS_FINE_LOCATION
+        ) == PackageManager.PERMISSION_GRANTED
+        if (!fineGranted) {
+            locationPermLauncher.launch(
+                arrayOf(
+                    Manifest.permission.ACCESS_FINE_LOCATION,
+                    Manifest.permission.ACCESS_COARSE_LOCATION
+                )
+            )
+        } else {
+            viewModel.reportOnlineLocationIfPermitted()
+        }
+    }
 
     Scaffold(
         topBar = {

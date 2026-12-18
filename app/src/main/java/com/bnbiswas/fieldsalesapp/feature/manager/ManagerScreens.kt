@@ -217,6 +217,23 @@ fun ManagerHomeScreen(
                                     style = MaterialTheme.typography.bodySmall,
                                     color = if (rep.flagCount > 0) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant
                                 )
+                                if (rep.lastLat != null && rep.lastLng != null) {
+                                    val locCtx = LocalContext.current
+                                    OutlinedButton(
+                                        onClick = {
+                                            val uri = Uri.parse(
+                                                "geo:${rep.lastLat},${rep.lastLng}?q=${rep.lastLat},${rep.lastLng}(${Uri.encode(rep.repName)})"
+                                            )
+                                            locCtx.startActivity(Intent(Intent.ACTION_VIEW, uri))
+                                        }
+                                    ) {
+                                        Icon(Icons.Default.Map, contentDescription = null)
+                                        Spacer(Modifier.padding(4.dp))
+                                        Text(
+                                            "Last Location (${rep.lastLocationAt?.let { BusinessDate.formatTime(it) } ?: "Online"})"
+                                        )
+                                    }
+                                }
                             }
                         }
                     }
@@ -550,6 +567,21 @@ fun OrderDetailScreen(
         ) {
             Text("Status: ${o.status} (v${o.serverVer})", fontWeight = FontWeight.Bold)
             Text("Total: ${BusinessDate.formatBdtFromPaisa(o.totalPaisa)}", style = MaterialTheme.typography.titleLarge)
+            if (o.lat != 0.0 || o.lng != 0.0) {
+                val orderCtx = LocalContext.current
+                Text("Order GPS: ${o.lat}, ${o.lng}", style = MaterialTheme.typography.bodySmall)
+                OutlinedButton(
+                    onClick = {
+                        val uri = Uri.parse("geo:${o.lat},${o.lng}?q=${o.lat},${o.lng}(${Uri.encode(o.shopName)})")
+                        orderCtx.startActivity(Intent(Intent.ACTION_VIEW, uri))
+                    },
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Icon(Icons.Default.Map, contentDescription = null)
+                    Spacer(Modifier.padding(4.dp))
+                    Text("Open Order Location in Maps")
+                }
+            }
             if (o.flags.isNotEmpty()) {
                 Text("Flags: ${o.flags.joinToString(", ")}", color = MaterialTheme.colorScheme.error)
             }

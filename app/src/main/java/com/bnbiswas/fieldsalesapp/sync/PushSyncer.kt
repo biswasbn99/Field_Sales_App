@@ -167,6 +167,8 @@ class PushSyncer @Inject constructor(
             shopName = ow.order.customerName,
             checkInId = ow.order.checkInId,
             visitDate = ow.order.visitDate,
+            lat = ow.order.lat,
+            lng = ow.order.lng,
             status = ow.order.status.name,
             serverVer = 1,
             lines = eval.updatedLines.map {
@@ -240,6 +242,8 @@ class PushSyncer @Inject constructor(
             shopName = ow.order.customerName,
             checkInId = ow.order.checkInId,
             visitDate = ow.order.visitDate,
+            lat = ow.order.lat,
+            lng = ow.order.lng,
             status = ow.order.status.name,
             serverVer = baseVer,
             lines = eval.updatedLines.map {

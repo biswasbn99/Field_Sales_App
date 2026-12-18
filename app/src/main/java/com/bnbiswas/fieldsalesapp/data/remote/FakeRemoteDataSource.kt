@@ -121,6 +121,14 @@ class FakeRemoteDataSource : RemoteDataSource, PhotoUploader {
         return updated
     }
 
+    override suspend fun updateRepLocation(repId: String, lat: Double, lng: Double, atMs: Long) {
+        currentUser = currentUser?.takeIf { it.uid == repId }?.copy(
+            lastLat = lat,
+            lastLng = lng,
+            lastLocationAt = atMs
+        )
+    }
+
     override fun observeCheckInsByDate(visitDate: String): Flow<List<CheckInDto>> =
         checkInFlow.map { list -> list.filter { it.visitDate == visitDate } }
 
