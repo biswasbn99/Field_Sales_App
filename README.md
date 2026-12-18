@@ -3,9 +3,9 @@
 Offline-first native Android (Kotlin + Jetpack Compose + Hilt + Room + WorkManager + Firebase) application for FMCG field sales reps and managers. Reps can check in at shops with GPS + live photo proof and take/edit orders in airplane mode; WorkManager syncs reliably when connectivity returns, resolving conflicts transparently.
 
 ## Demo Accounts
-- `rep1@demo.com` / `Demo1234!` (Sales Rep)
-- `rep2@demo.com` / `Demo1234!` (Sales Rep)
-- `manager@demo.com` / `Demo1234!` (Manager)
+Password for all accounts: `Demo1234!`
+- **Sales Reps:** `rep1@demo.com`, `rep2@demo.com`, `rep3@demo.com`, `rep4@demo.com`, `rep5@demo.com`, `rep6@demo.com`
+- **Managers:** `manager@demo.com`, `manager1@demo.com`, `manager2@demo.com`, `manager3@demo.com`
 
 ## APK
 - Download: [`release/fieldsales-debug.apk`](release/fieldsales-debug.apk)
