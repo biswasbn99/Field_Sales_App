@@ -2,7 +2,6 @@ package com.bnbiswas.fieldsalesapp.feature.auth
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -19,7 +18,6 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -39,7 +37,6 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
-import com.bnbiswas.fieldsalesapp.BuildConfig
 import com.bnbiswas.fieldsalesapp.core.common.AppResult
 import com.bnbiswas.fieldsalesapp.core.ui.components.BigButton
 import com.bnbiswas.fieldsalesapp.domain.model.UserRole
@@ -87,13 +84,6 @@ class AuthViewModel @Inject constructor(
                     _uiState.update { it.copy(isLoading = false, error = res.error.message) }
                 }
             }
-        }
-    }
-
-    fun enterDemoPreview(role: UserRole, onSuccess: (UserRole) -> Unit) {
-        viewModelScope.launch {
-            authRepository.loginAsDemoPreview(role)
-            onSuccess(role)
         }
     }
 }
@@ -186,33 +176,6 @@ fun LoginScreen(
                 loading = state.isLoading,
                 onClick = { viewModel.login(onLoginSuccess) }
             )
-
-            if (BuildConfig.DEBUG) {
-                Spacer(Modifier.height(16.dp))
-                Text(
-                    text = "Dev Preview (bypass login)",
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                Spacer(Modifier.height(8.dp))
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    OutlinedButton(
-                        onClick = { viewModel.enterDemoPreview(UserRole.REP, onLoginSuccess) },
-                        modifier = Modifier.weight(1f)
-                    ) {
-                        Text("Preview Rep")
-                    }
-                    OutlinedButton(
-                        onClick = { viewModel.enterDemoPreview(UserRole.MANAGER, onLoginSuccess) },
-                        modifier = Modifier.weight(1f)
-                    ) {
-                        Text("Preview Manager")
-                    }
-                }
-            }
         }
     }
 }

@@ -7,8 +7,6 @@ Offline-first native Android (Kotlin + Jetpack Compose + Hilt + Room + WorkManag
 - `rep2@demo.com` / `Demo1234!` (Sales Rep)
 - `manager@demo.com` / `Demo1234!` (Manager)
 
-> In debug builds, `LoginScreen` also provides **Preview Rep** and **Preview Manager** buttons for instant local UI inspection.
-
 ## APK
 - Download: [`release/fieldsales-debug.apk`](release/fieldsales-debug.apk)
 - Enable **Install unknown apps** on Android 8.0+ before installing.
