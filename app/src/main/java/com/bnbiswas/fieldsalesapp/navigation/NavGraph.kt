@@ -7,11 +7,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import com.bnbiswas.fieldsalesapp.domain.model.UserRole
 import com.bnbiswas.fieldsalesapp.feature.auth.LoginScreen
+import com.bnbiswas.fieldsalesapp.feature.home.HomeScreen
+import com.bnbiswas.fieldsalesapp.feature.shops.ShopListScreen
 import com.bnbiswas.fieldsalesapp.feature.splash.SplashDestination
 import com.bnbiswas.fieldsalesapp.feature.splash.SplashScreen
 
@@ -51,7 +55,33 @@ fun FieldSalesNavGraph(
             )
         }
         composable(Routes.REP_HOME) {
-            PlaceholderScreen("Rep Home (Phase 4)")
+            HomeScreen(
+                onOpenShops = { navController.navigate(Routes.SHOP_LIST) },
+                onOpenHistory = { navController.navigate(Routes.HISTORY) },
+                onOpenSyncStatus = { navController.navigate(Routes.SYNC_STATUS) },
+                onOpenSettings = { navController.navigate(Routes.SETTINGS) }
+            )
+        }
+        composable(Routes.SHOP_LIST) {
+            ShopListScreen(
+                onBack = { navController.popBackStack() },
+                onShopClick = { shopId -> navController.navigate(Routes.checkIn(shopId)) }
+            )
+        }
+        composable(
+            route = Routes.CHECK_IN,
+            arguments = listOf(navArgument("shopId") { type = NavType.StringType })
+        ) {
+            PlaceholderScreen("Check-In Screen (Phase 5)")
+        }
+        composable(Routes.HISTORY) {
+            PlaceholderScreen("History Screen (Phase 6)")
+        }
+        composable(Routes.SYNC_STATUS) {
+            PlaceholderScreen("Sync Status Screen (Phase 7)")
+        }
+        composable(Routes.SETTINGS) {
+            PlaceholderScreen("Settings Screen (Phase 8)")
         }
         composable(Routes.MANAGER_HOME) {
             PlaceholderScreen("Manager Home (Phase 8)")
