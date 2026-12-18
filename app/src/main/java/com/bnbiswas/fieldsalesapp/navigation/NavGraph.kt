@@ -2,7 +2,15 @@ package com.bnbiswas.fieldsalesapp.navigation
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -16,7 +24,9 @@ import com.bnbiswas.fieldsalesapp.domain.model.CheckInOutcome
 import com.bnbiswas.fieldsalesapp.domain.model.UserRole
 import com.bnbiswas.fieldsalesapp.feature.auth.LoginScreen
 import com.bnbiswas.fieldsalesapp.feature.checkin.CheckInScreen
+import com.bnbiswas.fieldsalesapp.feature.history.HistoryScreen
 import com.bnbiswas.fieldsalesapp.feature.home.HomeScreen
+import com.bnbiswas.fieldsalesapp.feature.order.OrderScreen
 import com.bnbiswas.fieldsalesapp.feature.shops.ShopListScreen
 import com.bnbiswas.fieldsalesapp.feature.splash.SplashDestination
 import com.bnbiswas.fieldsalesapp.feature.splash.SplashScreen
@@ -58,6 +68,11 @@ fun FieldSalesNavGraph(
         }
         composable(Routes.REP_HOME) {
             HomeScreen(
+                onBackToLogin = {
+                    navController.navigate(Routes.LOGIN) {
+                        popUpTo(Routes.REP_HOME) { inclusive = true }
+                    }
+                },
                 onOpenShops = { navController.navigate(Routes.SHOP_LIST) },
                 onOpenHistory = { navController.navigate(Routes.HISTORY) },
                 onOpenSyncStatus = { navController.navigate(Routes.SYNC_STATUS) },
@@ -94,26 +109,73 @@ fun FieldSalesNavGraph(
                 navArgument("checkInId") { type = NavType.StringType }
             )
         ) {
-            PlaceholderScreen("Order Screen (Phase 6)")
+            OrderScreen(
+                onBack = { navController.popBackStack() },
+                onOrderSaved = {
+                    navController.navigate(Routes.HISTORY) {
+                        popUpTo(Routes.ORDER) { inclusive = true }
+                    }
+                }
+            )
+        }
+        composable(
+            route = Routes.EDIT_ORDER,
+            arguments = listOf(navArgument("orderId") { type = NavType.StringType })
+        ) {
+            OrderScreen(
+                onBack = { navController.popBackStack() },
+                onOrderSaved = { navController.popBackStack() }
+            )
         }
         composable(Routes.HISTORY) {
-            PlaceholderScreen("History Screen (Phase 6)")
+            HistoryScreen(
+                onBack = { navController.popBackStack() },
+                onEditOrder = { orderId -> navController.navigate(Routes.editOrder(orderId)) }
+            )
         }
         composable(Routes.SYNC_STATUS) {
-            PlaceholderScreen("Sync Status Screen (Phase 7)")
+            PlaceholderScreen("Sync Status Screen (Phase 7)", onBack = { navController.popBackStack() })
         }
         composable(Routes.SETTINGS) {
-            PlaceholderScreen("Settings Screen (Phase 8)")
+            PlaceholderScreen("Settings Screen (Phase 8)", onBack = { navController.popBackStack() })
         }
         composable(Routes.MANAGER_HOME) {
-            PlaceholderScreen("Manager Home (Phase 8)")
+            PlaceholderScreen(
+                label = "Manager Home (Phase 8)",
+                onBack = {
+                    navController.navigate(Routes.LOGIN) {
+                        popUpTo(Routes.MANAGER_HOME) { inclusive = true }
+                    }
+                }
+            )
         }
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun PlaceholderScreen(label: String) {
-    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        Text(label)
+private fun PlaceholderScreen(label: String, onBack: (() -> Unit)? = null) {
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text(label) },
+                navigationIcon = {
+                    if (onBack != null) {
+                        IconButton(onClick = onBack) {
+                            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        }
+                    }
+                }
+            )
+        }
+    ) { padding ->
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(padding),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(label)
+        }
     }
 }

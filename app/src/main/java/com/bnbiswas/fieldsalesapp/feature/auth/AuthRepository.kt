@@ -4,6 +4,8 @@ import androidx.room.withTransaction
 import com.bnbiswas.fieldsalesapp.core.common.AppError
 import com.bnbiswas.fieldsalesapp.core.common.AppResult
 import com.bnbiswas.fieldsalesapp.data.local.AppDatabase
+import com.bnbiswas.fieldsalesapp.data.local.entity.ProductEntity
+import com.bnbiswas.fieldsalesapp.data.local.entity.ShopEntity
 import com.bnbiswas.fieldsalesapp.data.local.entity.SyncMetaEntity
 import com.bnbiswas.fieldsalesapp.data.remote.RemoteCallException
 import com.bnbiswas.fieldsalesapp.data.remote.RemoteDataSource
@@ -72,6 +74,41 @@ class AuthRepository @Inject constructor(
         } catch (e: Exception) {
             AppResult.Error(AppError.Unknown(e.message ?: "Login failed"))
         }
+    }
+
+    suspend fun loginAsDemoPreview(role: UserRole): CachedSession {
+        val session = if (role == UserRole.REP) {
+            CachedSession("demo-rep-1", "Demo Rep", "rep1@demo.com", UserRole.REP)
+        } else {
+            CachedSession("demo-manager-1", "Demo Manager", "manager@demo.com", UserRole.MANAGER)
+        }
+        saveSession(session)
+        if (role == UserRole.REP) {
+            val now = System.currentTimeMillis()
+            if (db.shopDao().getById("demo-shop-1") == null) {
+                db.shopDao().upsertAll(
+                    listOf(
+                        ShopEntity("demo-shop-1", "Rahim General Store", "Mirpur 10, Dhaka", 23.8069, 90.3687, session.uid, true, now),
+                        ShopEntity("demo-shop-2", "Bismillah Enterprise", "Dhanmondi 27, Dhaka", 23.7516, 90.3778, session.uid, true, now),
+                        ShopEntity("demo-shop-3", "Mayer Doa Mart", "Banani Road 11, Dhaka", 23.7937, 90.4066, session.uid, true, now),
+                        ShopEntity("demo-shop-4", "Dhaka Super Shop", "Uttara Sector 7, Dhaka", 23.8683, 90.3982, session.uid, true, now),
+                        ShopEntity("demo-shop-5", "Khan Brothers", "Motijheel, Dhaka", 23.7330, 90.4172, session.uid, true, now)
+                    )
+                )
+            }
+            if (db.productDao().getByIds(listOf("demo-prod-1")).isEmpty()) {
+                db.productDao().upsertAll(
+                    listOf(
+                        ProductEntity("demo-prod-1", "Fresh Soyabean Oil 1L", "OIL-1L", "bottle", 16500L, 1, true, now),
+                        ProductEntity("demo-prod-2", "Miniket Rice 5kg", "RICE-5K", "bag", 38000L, 1, true, now),
+                        ProductEntity("demo-prod-3", "Lux Soap Bar 100g", "SOAP-100", "pcs", 4500L, 1, true, now),
+                        ProductEntity("demo-prod-4", "Ispahani Tea 200g", "TEA-200", "pack", 11000L, 1, true, now),
+                        ProductEntity("demo-prod-5", "Pran Mango Juice 250ml", "JUI-250", "bottle", 3000L, 1, true, now)
+                    )
+                )
+            }
+        }
+        return session
     }
 
     suspend fun logout(): AppResult<Unit> {

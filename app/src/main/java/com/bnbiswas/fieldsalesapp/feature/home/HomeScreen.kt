@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Settings
@@ -148,6 +149,7 @@ class HomeViewModel @Inject constructor(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(
+    onBackToLogin: () -> Unit,
     onOpenShops: () -> Unit,
     onOpenHistory: () -> Unit,
     onOpenSyncStatus: () -> Unit,
@@ -160,6 +162,11 @@ fun HomeScreen(
         topBar = {
             TopAppBar(
                 title = { Text("Field Sales") },
+                navigationIcon = {
+                    IconButton(onClick = onBackToLogin) {
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back to Login")
+                    }
+                },
                 actions = {
                     SyncBadge(state = state.syncBadge, onClick = onOpenSyncStatus)
                     IconButton(onClick = onOpenSettings) {
