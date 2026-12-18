@@ -129,7 +129,7 @@ class ConflictResolver @Inject constructor(
         val orderFlags = order.flags.toMutableSet()
         var hasPriceChange = false
 
-        if (shop == null || !shop.active || shop.assignedRepId != order.repId) {
+        if (shop == null || !shop.active) {
             orderFlags += FLAG_SHOP_CHANGED
         }
 

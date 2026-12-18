@@ -95,7 +95,6 @@ class FirebaseRemoteDataSource @Inject constructor(
     override suspend fun pullAssignedShops(repId: String, updatedAfter: Long): List<ShopDto> {
         return try {
             val snapshot = firestore.collection("shops")
-                .whereEqualTo("assignedRepId", repId)
                 .whereGreaterThan("updatedAt", updatedAfter)
                 .get()
                 .await()

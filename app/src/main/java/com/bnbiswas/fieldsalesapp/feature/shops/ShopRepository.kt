@@ -38,7 +38,7 @@ class ShopRepository @Inject constructor(
     ): Flow<List<ShopListItem>> {
         val visitDate = BusinessDate.toVisitDate(clock.nowMillis())
         return combine(
-            db.shopDao().observeAssignedShops(repId),
+            db.shopDao().observeAssignedShops(),
             db.checkInDao().observeByDate(repId, visitDate),
             db.orderDao().observeOrdersWithLinesByDate(repId, visitDate),
             currentLatLng

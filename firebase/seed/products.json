@@ -1,12 +1,802 @@
-[
-  { "id": "prod-1", "name": "Fresh Soyabean Oil 1L", "sku": "OIL-1L", "unit": "bottle", "pricePaisa": 16500, "priceVersion": 1, "active": true, "updatedAt": 1766000000000 },
-  { "id": "prod-2", "name": "Miniket Rice 5kg", "sku": "RICE-5K", "unit": "bag", "pricePaisa": 38000, "priceVersion": 1, "active": true, "updatedAt": 1766000000000 },
-  { "id": "prod-3", "name": "Lux Soap Bar 100g", "sku": "SOAP-100", "unit": "pcs", "pricePaisa": 4500, "priceVersion": 1, "active": true, "updatedAt": 1766000000000 },
-  { "id": "prod-4", "name": "Ispahani Mirzapore Tea 200g", "sku": "TEA-200", "unit": "pack", "pricePaisa": 11000, "priceVersion": 1, "active": true, "updatedAt": 1766000000000 },
-  { "id": "prod-5", "name": "Pran Mango Juice 250ml", "sku": "JUI-250", "unit": "bottle", "pricePaisa": 3000, "priceVersion": 1, "active": true, "updatedAt": 1766000000000 },
-  { "id": "prod-6", "name": "Aarong Dairy Milk 1L", "sku": "MILK-1L", "unit": "pack", "pricePaisa": 9500, "priceVersion": 1, "active": true, "updatedAt": 1766000000000 },
-  { "id": "prod-7", "name": "Teer Atta 2kg", "sku": "ATTA-2K", "unit": "bag", "pricePaisa": 13000, "priceVersion": 1, "active": true, "updatedAt": 1766000000000 },
-  { "id": "prod-8", "name": "ACI Pure Salt 1kg", "sku": "SALT-1K", "unit": "pack", "pricePaisa": 4000, "priceVersion": 1, "active": true, "updatedAt": 1766000000000 },
-  { "id": "prod-9", "name": "Wheel Washing Powder 500g", "sku": "WASH-500", "unit": "pack", "pricePaisa": 7500, "priceVersion": 1, "active": true, "updatedAt": 1766000000000 },
-  { "id": "prod-10", "name": "Olympic Energy Plus Biscuit", "sku": "BISC-1", "unit": "pack", "pricePaisa": 2000, "priceVersion": 1, "active": true, "updatedAt": 1766000000000 }
+﻿[
+    {
+        "id":  "prod-1",
+        "name":  "Fresh Soyabean Oil 1L",
+        "sku":  "OIL-1L",
+        "unit":  "bottle",
+        "pricePaisa":  16500,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-2",
+        "name":  "Fresh Soyabean Oil 2L",
+        "sku":  "OIL-2L",
+        "unit":  "bottle",
+        "pricePaisa":  32800,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-3",
+        "name":  "Rupchanda Soyabean Oil 5L",
+        "sku":  "OIL-5L",
+        "unit":  "jar",
+        "pricePaisa":  81500,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-4",
+        "name":  "Teer Mustard Oil 500ml",
+        "sku":  "MOIL-500",
+        "unit":  "bottle",
+        "pricePaisa":  14500,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-5",
+        "name":  "Miniket Rice 5kg",
+        "sku":  "RICE-5K",
+        "unit":  "bag",
+        "pricePaisa":  38000,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-6",
+        "name":  "Chinigura Aromatic Rice 1kg",
+        "sku":  "CHIN-1K",
+        "unit":  "pack",
+        "pricePaisa":  14500,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-7",
+        "name":  "Nazirshail Rice 5kg",
+        "sku":  "NAZ-5K",
+        "unit":  "bag",
+        "pricePaisa":  41000,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-8",
+        "name":  "Teer Atta 2kg",
+        "sku":  "ATTA-2K",
+        "unit":  "bag",
+        "pricePaisa":  13000,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-9",
+        "name":  "Pusti Maida 1kg",
+        "sku":  "MAID-1K",
+        "unit":  "pack",
+        "pricePaisa":  7200,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-10",
+        "name":  "Bashundhara Suji 500g",
+        "sku":  "SUJI-500",
+        "unit":  "pack",
+        "pricePaisa":  4500,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-11",
+        "name":  "ACI Pure Salt 1kg",
+        "sku":  "SALT-1K",
+        "unit":  "pack",
+        "pricePaisa":  4000,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-12",
+        "name":  "Fresh Refined Sugar 1kg",
+        "sku":  "SUG-1K",
+        "unit":  "pack",
+        "pricePaisa":  13500,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-13",
+        "name":  "Pran Lentils (Mosur) 1kg",
+        "sku":  "DAL-1K",
+        "unit":  "pack",
+        "pricePaisa":  14000,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-14",
+        "name":  "Radhuni Turmeric Powder 200g",
+        "sku":  "TURM-200",
+        "unit":  "pack",
+        "pricePaisa":  8500,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-15",
+        "name":  "Radhuni Chili Powder 200g",
+        "sku":  "CHIL-200",
+        "unit":  "pack",
+        "pricePaisa":  9500,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-16",
+        "name":  "Radhuni Cumin Powder 100g",
+        "sku":  "CUM-100",
+        "unit":  "pack",
+        "pricePaisa":  11000,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-17",
+        "name":  "Radhuni Biryani Masala 40g",
+        "sku":  "BIRY-40",
+        "unit":  "pack",
+        "pricePaisa":  6500,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-18",
+        "name":  "Ispahani Mirzapore Tea 200g",
+        "sku":  "TEA-200",
+        "unit":  "pack",
+        "pricePaisa":  11000,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-19",
+        "name":  "Ispahani Tea 400g",
+        "sku":  "TEA-400",
+        "unit":  "pack",
+        "pricePaisa":  21500,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-20",
+        "name":  "Finlay Gold Tea 200g",
+        "sku":  "FTEA-200",
+        "unit":  "pack",
+        "pricePaisa":  11500,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-21",
+        "name":  "Nescafe Classic Jar 50g",
+        "sku":  "COF-50",
+        "unit":  "jar",
+        "pricePaisa":  24000,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-22",
+        "name":  "Aarong Dairy Milk 1L",
+        "sku":  "MILK-1L",
+        "unit":  "pack",
+        "pricePaisa":  9500,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-23",
+        "name":  "Aarong Dairy Milk 500ml",
+        "sku":  "MILK-500",
+        "unit":  "pack",
+        "pricePaisa":  5000,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-24",
+        "name":  "Marks Full Cream Milk 400g",
+        "sku":  "PMILK-400",
+        "unit":  "pack",
+        "pricePaisa":  34000,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-25",
+        "name":  "Dano Power Milk 400g",
+        "sku":  "DANO-400",
+        "unit":  "pack",
+        "pricePaisa":  35500,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-26",
+        "name":  "Diploma Milk Powder 500g",
+        "sku":  "DIPL-500",
+        "unit":  "pack",
+        "pricePaisa":  43000,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-27",
+        "name":  "Pran Mango Juice 250ml",
+        "sku":  "JUI-250",
+        "unit":  "bottle",
+        "pricePaisa":  3000,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-28",
+        "name":  "Pran Mango Juice 1L",
+        "sku":  "JUI-1L",
+        "unit":  "pack",
+        "pricePaisa":  10500,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-29",
+        "name":  "Frutika Grape Juice 250ml",
+        "sku":  "FRU-250",
+        "unit":  "bottle",
+        "pricePaisa":  3500,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-30",
+        "name":  "Coca-Cola 500ml",
+        "sku":  "COKE-500",
+        "unit":  "bottle",
+        "pricePaisa":  4000,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-31",
+        "name":  "Coca-Cola 1.25L",
+        "sku":  "COKE-125",
+        "unit":  "bottle",
+        "pricePaisa":  8000,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-32",
+        "name":  "Sprite Lemon 500ml",
+        "sku":  "SPR-500",
+        "unit":  "bottle",
+        "pricePaisa":  4000,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-33",
+        "name":  "Mojo Cola 250ml",
+        "sku":  "MOJO-250",
+        "unit":  "bottle",
+        "pricePaisa":  2000,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-34",
+        "name":  "Mum Drinking Water 500ml",
+        "sku":  "WAT-500",
+        "unit":  "bottle",
+        "pricePaisa":  2000,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-35",
+        "name":  "Fresh Drinking Water 2L",
+        "sku":  "WAT-2L",
+        "unit":  "bottle",
+        "pricePaisa":  4000,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-36",
+        "name":  "SMC Oral Saline (Pack of 10)",
+        "sku":  "ORS-10",
+        "unit":  "box",
+        "pricePaisa":  6000,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-37",
+        "name":  "Tang Orange 500g",
+        "sku":  "TANG-500",
+        "unit":  "jar",
+        "pricePaisa":  39000,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-38",
+        "name":  "Horlicks Classic 500g",
+        "sku":  "HORL-500",
+        "unit":  "jar",
+        "pricePaisa":  46000,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-39",
+        "name":  "Maltova Chocolate 400g",
+        "sku":  "MALT-400",
+        "unit":  "jar",
+        "pricePaisa":  36000,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-40",
+        "name":  "Maggi 2-Minute Noodles 8-Pack",
+        "sku":  "NOOD-8",
+        "unit":  "pack",
+        "pricePaisa":  16000,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-41",
+        "name":  "Mr. Noodles Chicken 8-Pack",
+        "sku":  "MRN-8",
+        "unit":  "pack",
+        "pricePaisa":  14500,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-42",
+        "name":  "Cocola Egg Noodles 200g",
+        "sku":  "COCO-200",
+        "unit":  "pack",
+        "pricePaisa":  3500,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-43",
+        "name":  "Olympic Energy Plus Biscuit",
+        "sku":  "BISC-1",
+        "unit":  "pack",
+        "pricePaisa":  2000,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-44",
+        "name":  "Olympic Nutty Biscuit 150g",
+        "sku":  "BISC-2",
+        "unit":  "pack",
+        "pricePaisa":  3500,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-45",
+        "name":  "Pran Potata Spicy Biscuit",
+        "sku":  "BISC-3",
+        "unit":  "pack",
+        "pricePaisa":  3000,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-46",
+        "name":  "Lexus Vegetable Biscuit",
+        "sku":  "BISC-4",
+        "unit":  "pack",
+        "pricePaisa":  6500,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-47",
+        "name":  "Danish Milk Marie Biscuit",
+        "sku":  "BISC-5",
+        "unit":  "pack",
+        "pricePaisa":  4500,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-48",
+        "name":  "Bombay Sweets Chanachur 300g",
+        "sku":  "CHAN-300",
+        "unit":  "pack",
+        "pricePaisa":  7500,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-49",
+        "name":  "Ruchi Jhal Chanachur 150g",
+        "sku":  "RUC-150",
+        "unit":  "pack",
+        "pricePaisa":  4000,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-50",
+        "name":  "Pran Tomato Ketchup 340g",
+        "sku":  "KET-340",
+        "unit":  "bottle",
+        "pricePaisa":  11500,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-51",
+        "name":  "Kissan Mixed Fruit Jam 200g",
+        "sku":  "JAM-200",
+        "unit":  "jar",
+        "pricePaisa":  13500,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-52",
+        "name":  "Pran Mustard Pickle 400g",
+        "sku":  "PICK-400",
+        "unit":  "jar",
+        "pricePaisa":  16000,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-53",
+        "name":  "Lux Soap Bar 100g",
+        "sku":  "SOAP-100",
+        "unit":  "pcs",
+        "pricePaisa":  4500,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-54",
+        "name":  "Lux Velvet Touch 150g",
+        "sku":  "SOAP-150",
+        "unit":  "pcs",
+        "pricePaisa":  6500,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-55",
+        "name":  "Lifebuoy Total Soap 100g",
+        "sku":  "LIFE-100",
+        "unit":  "pcs",
+        "pricePaisa":  4200,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-56",
+        "name":  "Dettol Original Soap 75g",
+        "sku":  "DET-75",
+        "unit":  "pcs",
+        "pricePaisa":  4800,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-57",
+        "name":  "Meril Milk Soap 100g",
+        "sku":  "MER-100",
+        "unit":  "pcs",
+        "pricePaisa":  4500,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-58",
+        "name":  "Sunsilk Black Shine 180ml",
+        "sku":  "SHAM-180",
+        "unit":  "bottle",
+        "pricePaisa":  21000,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-59",
+        "name":  "Clear Anti-Dandruff 180ml",
+        "sku":  "CLR-180",
+        "unit":  "bottle",
+        "pricePaisa":  23000,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-60",
+        "name":  "Dove Hair Fall Rescue 180ml",
+        "sku":  "DOVE-180",
+        "unit":  "bottle",
+        "pricePaisa":  29000,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-61",
+        "name":  "Parachute Coconut Oil 200ml",
+        "sku":  "PARA-200",
+        "unit":  "bottle",
+        "pricePaisa":  13500,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-62",
+        "name":  "Pepsodent Toothpaste 100g",
+        "sku":  "PEPS-100",
+        "unit":  "tube",
+        "pricePaisa":  9500,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-63",
+        "name":  "CloseUp Red Hot 100g",
+        "sku":  "CLOS-100",
+        "unit":  "tube",
+        "pricePaisa":  10500,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-64",
+        "name":  "Sensodyne Fresh Mint 75g",
+        "sku":  "SENS-75",
+        "unit":  "tube",
+        "pricePaisa":  26000,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-65",
+        "name":  "Wheel Washing Powder 500g",
+        "sku":  "WASH-500",
+        "unit":  "pack",
+        "pricePaisa":  7500,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-66",
+        "name":  "Wheel Washing Powder 1kg",
+        "sku":  "WASH-1K",
+        "unit":  "pack",
+        "pricePaisa":  14500,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-67",
+        "name":  "Surf Excel Quick Wash 500g",
+        "sku":  "SURF-500",
+        "unit":  "pack",
+        "pricePaisa":  13500,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-68",
+        "name":  "Rin Advanced 500g",
+        "sku":  "RIN-500",
+        "unit":  "pack",
+        "pricePaisa":  9500,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-69",
+        "name":  "Vim Dishwash Bar 300g",
+        "sku":  "VIM-300",
+        "unit":  "pcs",
+        "pricePaisa":  3500,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-70",
+        "name":  "Vim Dishwash Liquid 500ml",
+        "sku":  "VIM-500",
+        "unit":  "bottle",
+        "pricePaisa":  12500,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-71",
+        "name":  "Harpic Power Plus 500ml",
+        "sku":  "HARP-500",
+        "unit":  "bottle",
+        "pricePaisa":  11500,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-72",
+        "name":  "Lizol Floor Cleaner 500ml",
+        "sku":  "LIZ-500",
+        "unit":  "bottle",
+        "pricePaisa":  13500,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-73",
+        "name":  "Savlon Antiseptic Liquid 250ml",
+        "sku":  "SAVL-250",
+        "unit":  "bottle",
+        "pricePaisa":  11000,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-74",
+        "name":  "ACI Aerosol Insect Spray 475ml",
+        "sku":  "AERO-475",
+        "unit":  "can",
+        "pricePaisa":  31000,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-75",
+        "name":  "Good Knight Active+ Refill",
+        "sku":  "GK-REF",
+        "unit":  "pcs",
+        "pricePaisa":  8500,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-76",
+        "name":  "Bashundhara Facial Tissue 100s",
+        "sku":  "TISS-100",
+        "unit":  "box",
+        "pricePaisa":  6500,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-77",
+        "name":  "Fresh Toilet Tissue 4-Roll",
+        "sku":  "TTIS-4",
+        "unit":  "pack",
+        "pricePaisa":  9500,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-78",
+        "name":  "Senora Confidence Pads 8s",
+        "sku":  "SEN-8",
+        "unit":  "pack",
+        "pricePaisa":  9000,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-79",
+        "name":  "Twinkle Baby Diaper M-10",
+        "sku":  "DIAP-M10",
+        "unit":  "pack",
+        "pricePaisa":  26000,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    },
+    {
+        "id":  "prod-80",
+        "name":  "Ponds Bright Beauty Cream 50g",
+        "sku":  "POND-50",
+        "unit":  "jar",
+        "pricePaisa":  17500,
+        "priceVersion":  1,
+        "active":  true,
+        "updatedAt":  1797593106648
+    }
 ]

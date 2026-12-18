@@ -10,8 +10,8 @@ import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface ShopDao {
-    @Query("SELECT * FROM shops WHERE assignedRepId = :repId AND active = 1 ORDER BY name ASC")
-    fun observeAssignedShops(repId: String): Flow<List<ShopEntity>>
+    @Query("SELECT * FROM shops WHERE active = 1 ORDER BY name ASC")
+    fun observeAssignedShops(): Flow<List<ShopEntity>>
 
     @Query("SELECT * FROM shops WHERE id = :shopId LIMIT 1")
     suspend fun getById(shopId: String): ShopEntity?
