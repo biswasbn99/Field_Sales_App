@@ -35,6 +35,74 @@ All accounts are pre-configured in Firebase Auth and Cloud Firestore with passwo
 
 ---
 
+## Screenshots
+
+### 1. Authentication & Sales Rep Dashboard
+<table>
+  <tr>
+    <th align="center" width="25%">Splash Screen</th>
+    <th align="center" width="25%">Login Screen</th>
+    <th align="center" width="25%">Rep Dashboard</th>
+    <th align="center" width="25%">Assigned Shops</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="assets/images/1.splash_screen.jpeg" width="180" alt="Splash Screen" /></td>
+    <td align="center"><img src="assets/images/2.Login_screen.jpeg" width="180" alt="Login Screen" /></td>
+    <td align="center"><img src="assets/images/3.Rep_dashboard.jpeg" width="180" alt="Rep Dashboard" /></td>
+    <td align="center"><img src="assets/images/4.assign_shop.jpeg" width="180" alt="Assigned Shops" /></td>
+  </tr>
+</table>
+
+### 2. Shop Check-In & Rep History
+<table>
+  <tr>
+    <th align="center" width="25%">Check-In (GPS & Photo)</th>
+    <th align="center" width="25%">Check-In (Outcome)</th>
+    <th align="center" width="25%">Visit History</th>
+    <th align="center" width="25%">Order History</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="assets/images/5.shop_prove_1.jpeg" width="180" alt="Check-In GPS & Photo" /></td>
+    <td align="center"><img src="assets/images/6.shop_prove_2.jpeg" width="180" alt="Check-In Outcome" /></td>
+    <td align="center"><img src="assets/images/7.rep_view_visit_history.jpeg" width="180" alt="Visit History" /></td>
+    <td align="center"><img src="assets/images/8.rep_view_order_history.jpeg" width="180" alt="Order History" /></td>
+  </tr>
+</table>
+
+### 3. Visit/Order Details and Manager Dashboard & Inspection
+<table>
+  <tr>
+    <th align="center" width="25%">Visit Details</th>
+    <th align="center" width="25%">Order Details</th>
+    <th align="center" width="25%">Manager Dashboard</th>
+    <th align="center" width="25%">Rep Visits</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="assets/images/9.rep_view_visit_shop_details.jpeg" width="180" alt="Visit Details" /></td>
+    <td align="center"><img src="assets/images/10.rep_view_order_details.jpeg" width="180" alt="Order Details" /></td>
+    <td align="center"><img src="assets/images/11.manager_dashboard.jpeg" width="180" alt="Manager Dashboard" /></td>
+    <td align="center"><img src="assets/images/12.manager_viewed_rep_shop_visits_details.jpeg" width="180" alt="Rep Visits" /></td>
+  </tr>
+</table>
+
+### 4. Manager Inspection & Settings
+<table>
+  <tr>
+    <th align="center" width="25%">Rep Orders</th>
+    <th align="center" width="25%">Visit Proof & Map</th>
+    <th align="center" width="25%">Order Review & Cancel</th>
+    <th align="center" width="25%">Settings & Logout</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="assets/images/13.manager_viewed_rep_ordered_details.jpeg" width="180" alt="Rep Orders" /></td>
+    <td align="center"><img src="assets/images/14.manager_view_rep_shop_info.jpeg" width="180" alt="Visit Proof & Map" /></td>
+    <td align="center"><img src="assets/images/15.manager_view_shop_ordered_details.jpeg" width="180" alt="Order Review & Cancel" /></td>
+    <td align="center"><img src="assets/images/16.logout_screen.jpeg" width="180" alt="Settings & Logout" /></td>
+  </tr>
+</table>
+
+---
+
 ## Setup & Build
 
 ### Prerequisites
