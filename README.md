@@ -1,67 +1,108 @@
 # Field Sales App
 
-Offline-first native Android (Kotlin + Jetpack Compose + Hilt + Room + WorkManager + Firebase) application for FMCG field sales reps and managers. Reps can check in at shops with GPS + live photo proof and take/edit orders in airplane mode; WorkManager syncs reliably when connectivity returns, resolving conflicts transparently.
+An offline-first native Android application (**Kotlin, Jetpack Compose, Hilt, Room, WorkManager, Firebase**) built for FMCG field sales teams. Sales representatives can verify shop visits with GPS and live photo proof and place or edit orders without internet connectivity; a transactional outbox syncs all changes to Cloud Firestore when connectivity returns, while managers monitor daily activity in real time.
+
+---
+
+## Download APK
+
+- **Latest Release (v1.0.0):** [Download FieldSalesApp-v1.0.0.apk](https://github.com/biswasbn99/Field_Sales_App/releases/download/v1.0.0/FieldSalesApp-v1.0.0.apk)
+- **Release Notes:** [GitHub Releases](https://github.com/biswasbn99/Field_Sales_App/releases/tag/v1.0.0)
+- **Local Build:** [`release/fieldsales-debug.apk`](release/fieldsales-debug.apk)
+
+> **Install on Android 8.0+:** Download the APK, enable **Install unknown apps** if prompted, and tap **Install**.
+
+---
 
 ## Demo Accounts
-Password for all accounts: `Demo1234!`
-- **Sales Reps:** `rep1@demo.com`, `rep2@demo.com`, `rep3@demo.com`, `rep4@demo.com`, `rep5@demo.com`, `rep6@demo.com`
-- **Managers:** `manager@demo.com`, `manager1@demo.com`, `manager2@demo.com`, `manager3@demo.com`
 
-## APK
-- Download: [`release/fieldsales-debug.apk`](release/fieldsales-debug.apk)
-- Enable **Install unknown apps** on Android 8.0+ before installing.
+All accounts are pre-configured in Firebase Auth and Cloud Firestore with password **`Demo1234!`**:
 
-## Features
-- **Splash & Role Routing:** Cached offline session routes directly to Rep or Manager flows.
-- **Shop Check-In (GPS + Live Photo):** High-accuracy single GPS fix (20s timeout, 30m stale fallback, mock detection), 100m/2km geofence flags, live camera capture stamped with shop/time/coords and compressed to ≤ 300 KB.
-- **Order Taking & Editing:** Product search, quantity stepper (1–9,999), exact `Long` paisa arithmetic, price snapshot (`unitPricePaisa` + `priceVersion`), edit `PLACED` orders with `baseServerVer`.
-- **Offline-First Sync Engine:** Transactional Room outbox (`sync_queue`), pull-before-push `CoreSyncDispatcher`, exponential backoff `RetryPolicy`, `REJECTED`/`BLOCKED` isolation, idempotent UUID document IDs.
-- **Conflict Resolution:** Quoted-price honored + `PRICE_CHANGED` flag, server-wins on manager-cancelled/modified orders with rep alerts & local notifications.
-- **Manager Dashboard:** Real-time Firestore listeners per rep, date picker (`Asia/Dhaka`), visit photo viewer + `geo:` Maps intent, Cancel Order & Mark Reviewed actions.
+| Role | Email(s) |
+| --- | --- |
+| **Sales Rep** | `rep1@demo.com`, `rep2@demo.com`, `rep3@demo.com`, `rep4@demo.com`, `rep5@demo.com`, `rep6@demo.com` |
+| **Manager** | `manager@demo.com` |
 
-## Setup Steps
-1. **Requirements:** Android Studio (Narwhal / Ladybug+), JDK 21 (source/target Java 11), Android 8.0+ (API 26+).
-2. **Clone:** `git clone <repo-url>`
-3. **Firebase:**
-   - Open your Firebase project (`field-sales-app-747fa`) and register Android app `com.bnbiswas.fieldsalesapp`.
-   - Download `google-services.json` and place it in `app/google-services.json`.
-   - Enable Email/Password Auth, Cloud Firestore, and Cloud Storage.
-   - Apply `firebase/firestore.rules`, `firebase/storage.rules`, `firebase/firestore.indexes.json`, and seed `users`, `shops`, and `products` per `firebase/seed/users.md`.
-4. **Build & Test:**
-   - `./gradlew testDebugUnitTest`
-   - `./gradlew assembleDebug`
+---
 
-## How to Test Offline
-1. Log in as `rep1@demo.com` (with internet on) to pull assigned shops and products.
-2. Enable **Airplane Mode**.
-3. Open **Assigned Shops**, check in at a shop (GPS + live photo), and place an order.
-4. Disable **Airplane Mode** — watch the top-bar **SyncBadge** sync automatically via WorkManager, then verify the visit & order in **Manager Dashboard**.
+## Core Capabilities
+
+- **Role-Based Offline Session:** Authenticates via Firebase Auth, caches `users/{uid}.role` locally, and routes directly to Rep or Manager screens even offline.
+- **Shop Check-In (Proof of Visit):** Captures a single high-accuracy GPS fix (with 30-minute stale fallback and mock detection) and a live camera photo stamped with shop name, timestamp, and coordinates, compressed to ≤ 300 KB.
+- **Offline Order Management:** 80-product catalog with search, quantity stepper (1–9,999), `Long` paisa arithmetic, price snapshots (`unitPricePaisa`, `priceVersion`), edit support for `PLACED` orders, and full visit/order history.
+- **Reliable Background Sync:** Room-backed transactional outbox (`sync_queue`) processed FIFO by WorkManager (`CoreSyncDispatcher`: Auth → Delta Pull → Conflict Resolution → Idempotent Push).
+- **Manager Dashboard:** Real-time Firestore listeners filtered by business date (`Asia/Dhaka`), per-rep daily totals, last online GPS location links, visit photos with Google Maps intent, and order Cancel / Mark Reviewed actions.
+
+---
+
+## Setup & Build
+
+### Prerequisites
+- Android Studio (Narwhal / Ladybug or newer)
+- JDK 21 (Java 11 bytecode target)
+- Android 8.0+ (API 26+) device or emulator
+
+### Quick Start
+```bash
+git clone https://github.com/biswasbn99/Field_Sales_App.git
+cd Field_Sales_App
+```
+
+1. **Firebase:** The repo includes `app/google-services.json` linked to `field-sales-app-747fa` along with [`firebase/firestore.rules`](firebase/firestore.rules), [`firebase/firestore.indexes.json`](firebase/firestore.indexes.json), and seed data in [`firebase/seed/`](firebase/seed/users.md). To use your own Firebase project, replace `app/google-services.json`, enable Email/Password Auth + Firestore, and deploy the rules and indexes.
+2. **Test & Build:**
+   ```powershell
+   .\gradlew.bat testDebugUnitTest
+   .\gradlew.bat assembleDebug
+   ```
+
+### Testing Offline Flow
+1. Sign in online as `rep1@demo.com` (`Demo1234!`) to cache the 40 shops and 80 products locally.
+2. Enable **Airplane Mode**, check in at a shop (GPS + live photo), and place an order.
+3. Disable **Airplane Mode** — WorkManager automatically syncs queued items to Firestore.
+4. Sign in as `manager@demo.com` to inspect the synced visit, photo, GPS coordinates, and order.
+
+---
 
 ## Architecture
-See [`docs/architecture.md`](docs/architecture.md) for the MVVM + Room single-source-of-truth diagram and `CoreSyncDispatcher` flow.
+
+Details and diagrams are in [`docs/architecture.md`](docs/architecture.md) and [`docs/test-checklist.md`](docs/test-checklist.md).
+
+- **MVVM + Repository:** Compose UI observes `StateFlow` from `ViewModel`s; Room is the single source of truth for all rep flows.
+- **Atomic Outbox:** Check-ins and orders write their domain record, `sync_queue` entry, and `sync_logs` row inside a single Room `@Transaction`.
+- **Testability:** `RemoteDataSource` is abstracted behind an interface with `FirebaseRemoteDataSource` (production) and `FakeRemoteDataSource` (JVM unit tests for FIFO ordering, exponential backoff, `REJECTED`/`BLOCKED` isolation, idempotency, and conflicts).
+
+---
 
 ## Decisions
 
 ### Assumptions
-- Each shop is assigned to one rep; master data (`shops`, `products`) is managed in Firebase Console.
-- GPS works without internet; shop coordinates are approximate.
-- Currency is BDT (stored in `Long` paisa); business timezone is `Asia/Dhaka`.
+- Accounts are provisioned by an admin in Firebase Auth and `users/{uid}` (no public self-registration, preventing unauthorized role escalation).
+- GPS hardware operates offline; shop coordinates are approximate.
+- Currency is **BDT** (stored in `Long` paisa to avoid floating-point rounding errors); business timezone is **`Asia/Dhaka`**.
 
 ### Key Decisions & Why
-- **Room + Outbox instead of Firestore offline cache:** Gives deterministic FIFO (`seq`) upload order, explicit retry/backoff, `REJECTED`/`BLOCKED` isolation, and atomic `@Transaction` guarantees across check-ins, orders, and queue items.
-- **100 m Geofence Flag (not hard block):** Shop coordinates and indoor GPS drift; blocking stops real work. Flagging `OUT_OF_RANGE` (>100 m) with a mandatory reason and `FAR_AWAY` (>2 km) with a mandatory note keeps data honest.
-- **Stale / Missing / Mock GPS:** Single 20s fix, 30-min last-known fallback (`STALE_LOCATION`), `MOCK_LOCATION` flag instead of silent block, hard block only when no usable location exists.
-- **Quoted Price + `PRICE_CHANGED` Flag:** Honors what the customer agreed to offline while flagging the price delta for manager review.
-- **Server-Wins on Cancelled / Version-Changed Orders:** Prevents zombie edits to cancelled orders; drops pending `UPDATE_ORDER` and alerts the rep.
-- **Photo Storage Fallback:** Primary `FirebaseStorage`, with automatic fallback to `checkins/{id}/photo/main` Base64 in Firestore if Storage requires Blaze billing.
-- **No Cloud Functions:** Conflict detection runs in `ConflictResolver` + Firestore transactions so the project stays on Firebase's free Spark plan.
 
-### What I Would Improve With More Time
-- Cloud Functions for authoritative server-side order validation and total calculation.
-- Firebase App Check and stricter Storage read rules.
-- Route map (osmdroid) and Play Services geofence reminders.
-- Compose UI tests and GitHub Actions CI.
+| Area | Decision | Rationale |
+| --- | --- | --- |
+| **Offline Engine** | Room + transactional `sync_queue` outbox | Guarantees deterministic FIFO upload order, explicit retry/backoff, `REJECTED`/`BLOCKED` isolation, and atomic local writes. |
+| **Geofencing** | 100 m = `VERIFIED`; > 100 m = allowed with `OUT_OF_RANGE` + reason; > 2 km = `FAR_AWAY` + mandatory note | Shop pins and indoor GPS drift; blocking stops real field work, while flagging keeps records auditable. |
+| **GPS Availability** | 20s single fix; ≤ 30 min last-known fallback (`STALE_LOCATION`); block only if no usable fix exists | Balances reliability in low-signal areas with visit verification integrity. |
+| **Price Conflicts** | Honor quoted snapshot price and flag `PRICE_CHANGED` on sync | Preserves the customer's agreed price while surfacing changes for manager review. |
+| **Order Cancellations** | Server wins on manager-cancelled or modified orders; local pending edits are discarded and the rep is alerted | Prevents stale offline edits from overwriting manager decisions. |
+| **Photo Storage** | Live camera only, stamped, compressed ≤ 300 KB; Firebase Storage with Firestore Base64 fallback | Prevents gallery reuse, minimizes bandwidth, and works on Firebase's free Spark plan. |
+| **Idempotency** | Client-generated UUIDs as Firestore document IDs with `set()` | Safe retries after network drops or process death without duplicates. |
+| **Logout Guard** | Blocked while offline or when unsynced items exist | Prevents accidental loss of un-uploaded field data. |
+| **Manager View** | In-app role-based dashboard (`role = "manager"`) | Single Kotlin codebase meeting the brief cleanly within project scope. |
+
+### Future Improvements
+- **Cloud Functions** for server-side order total validation and authoritative conflict checks.
+- **Firebase App Check** and stricter Storage read rules.
+- **Route Map & Geofencing** (`osmdroid` map of remaining shops + proximity reminders).
+- **Web Dashboard & FCM** for manager analytics/CSV exports and real-time rep push notifications.
+- **Security & CI** via SQLCipher local encryption, Compose UI tests, and GitHub Actions.
+
+---
 
 ## Known Limitations
-- `google-services.json` is excluded from git; you must place your project's `google-services.json` in `app/` to connect to live Firebase.
-- Manager dashboard requires network connectivity for real-time Firestore listeners (with Firestore persistence enabled for recent cache).
+- The Manager Dashboard requires internet connectivity for real-time Firestore snapshot listeners (Firestore persistence caches recently viewed data).
+- The distributed APK is debug-signed for immediate evaluation; Play Store release requires a private signing keystore.
